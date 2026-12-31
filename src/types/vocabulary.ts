@@ -55,6 +55,8 @@ export interface VocabularyEntry {
   base?: {article: Article; german: string};
   /** Not needed in everyday life. Practice brings these in last. */
   rare?: boolean;
+  /** The standard Arabic word where it differs from the Egyptian one. Only search uses it. */
+  formalArabic?: string;
   /** German example, always in the nominative so the article is the one being learned. */
   example: string;
   translations: Record<Locale, LocalizedWord>;

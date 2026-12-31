@@ -96,7 +96,7 @@ describe('answers', () => {
 describe('search', () => {
   it.each([
     ['Löffel', 'loeffel'], ['loffel', 'loeffel'], ['loeffel', 'loeffel'], ['der löffel', 'loeffel'],
-    ['SPOON', 'loeffel'], ['ملعقة', 'loeffel'], ['ملعقه', 'loeffel'], ['اريكة', 'sofa'],
+    ['SPOON', 'loeffel'], ['ملعقة', 'loeffel'], ['ملعقه', 'loeffel'], ['معلقة', 'loeffel'], ['كنبه', 'sofa'], ['اريكة', 'sofa'],
   ])('%s finds %s', (query, id) => {
     expect(matchesQuery(getWord(id)!, query)).toBe(true);
   });

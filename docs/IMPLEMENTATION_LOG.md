@@ -125,6 +125,24 @@
 - Example sentences, Arabic translations and the claims about which article is more common have not been reviewed by fluent speakers.
 - Recognition of the new objects by a real camera.
 
+## Arabic: everyday Egyptian
+
+### What changed
+
+- **All Arabic is now Egyptian Arabic as people speak it,** not formal Arabic: the interface, the explanations and all 116 words with their example sentences.
+- **Search still finds the formal words.** Both *معلقة* and *ملعقة* lead to *Löffel* (`formalArabic` in `words.ts`).
+- **"Tomorrow" and "in 3 days" come from the locale files,** because browsers only offer formal Arabic.
+
+### Decisions
+
+- **Grammar terms stay** (*أداة التعريف*, *مذكر*, *مؤنث*, *محايد*). Egyptians learn them under these names at school.
+- **The language is called "عربي مصري" in the settings,** so that nobody expects formal Arabic.
+- **A test catches common formal words** such as *هذه* or *ليس*, so that later texts keep the tone.
+
+### Not tested
+
+- The texts still need to be read by an Egyptian speaker.
+
 ## Next
 
 More words by topic (school, city, food), then phase 4: progress that moves between devices. That needs a decision first, because accounts mean a backend and stored personal data.
