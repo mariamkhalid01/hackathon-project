@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+/*
+ * Yellow is the yellow of the Reclam paperbacks found in every German
+ * classroom. Blue, red and green are reserved for der, die and das, so they
+ * are never used to mean "correct", "wrong" or "danger".
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-sun: #ffd21f;
+  --color-sun-deep: #f2bb00;
+  --color-ink: #33153f;
+  --color-ink-soft: #6a5273;
+  --color-ink-lift: #4a2759;
+  --color-paper: #f7f5f9;
+  --color-line: #dcd4e1;
+  --color-der: #2348d6;
+  --color-die: #d1264a;
+  --color-das: #0a7550;
+
+  --font-display: 'Anybody Variable', 'Alexandria Variable', 'Arial Black', sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  --radius-control: 0.5rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 780;
+    font-stretch: 92%;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  /* Arabic letters need room above and below that Latin headlines do not. */
+  [lang='ar'] :is(h1, h2, h3):not([lang='de']) {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  button, summary, label, [role='button'] {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-control);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 120ms, color 120ms, transform 120ms;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .btn-ink:hover {
+    background: var(--color-ink-lift);
+  }
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  .btn-sun:hover {
+    background: var(--color-white);
+  }
+  .btn-line {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .btn-line:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.28em;
+  }
+  .text-link:hover {
+    text-decoration-thickness: 4px;
+  }
+  .headline {
+    font-size: clamp(2.6rem, 7.2vw, 6rem);
+    letter-spacing: -0.025em;
+  }
+  [lang='ar'] .headline {
+    font-size: clamp(2.2rem, 5.4vw, 4.6rem);
+    letter-spacing: 0;
+  }
+  .title {
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    letter-spacing: -0.01em;
+  }
+  [lang='ar'] .title {
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    letter-spacing: 0;
+  }
+  .page {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

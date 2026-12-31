@@ -1,0 +1,245 @@
+{
+  "app": {
+    "name": "Deutsch Lens",
+    "tagline": "Discover German in the world around you.",
+    "skipToContent": "Skip to content",
+    "loading": "Loading",
+    "mainNavigation": "Main",
+    "switchLanguage": "العربية"
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Explore",
+    "words": "Words",
+    "settings": "Settings"
+  },
+  "article": {
+    "der": { "gender": "masculine", "shape": "square", "rule": "Masculine words are square and blue." },
+    "die": { "gender": "feminine", "shape": "circle", "rule": "Feminine words are round and red." },
+    "das": { "gender": "neuter", "shape": "triangle", "rule": "Neuter words are triangular and green." }
+  },
+  "home": {
+    "lede": "Every German noun is der, die or das. Move the lens around the room to see which.",
+    "start": "Start exploring",
+    "browse": "Browse the words",
+    "roomLabel": "A room full of everyday objects. Use the arrow keys to move the lens.",
+    "progressTitle": "Your German so far",
+    "progressEmpty": "Answer a word correctly and it counts here.",
+    "known_one": "{{known}} of {{count}} word answered correctly",
+    "known_other": "{{known}} of {{count}} words answered correctly",
+    "reviewTitle": "Worth another look",
+    "reviewBody": "You missed these or marked them for review.",
+    "reviewAll": "See all words to review"
+  },
+  "explore": {
+    "title": "Explore",
+    "cameraTitle": "Look around you",
+    "cameraBody": "Point your camera at an object, then decide: der, die or das?",
+    "cameraPrivacy": "The video stays on your device. It is never recorded or sent anywhere.",
+    "openCamera": "Open the camera",
+    "roomTitle": "No camera? Use the room",
+    "roomBody": "Pick objects and colour the room in, one correct article at a time.",
+    "openRoom": "Enter the room",
+    "points_one": "{{count}} point",
+    "points_other": "{{count}} points",
+    "run": "{{count}} in a row"
+  },
+  "camera": {
+    "title": "Camera",
+    "close": "Close camera",
+    "flip": "Switch camera",
+    "starting": "Opening the camera",
+    "allow": "If your browser asks, allow camera access.",
+    "loadingModel": "Learning to see",
+    "loadingModelBody": "Object recognition is loading. The first time, this downloads about 18 MB.",
+    "searching": "Point at an everyday object",
+    "searchingBody": "Good light and a single object work best.",
+    "focusing": "Hold still",
+    "focusingBody": "Making sure it is what it looks like.",
+    "unknown": "That one is not in the word list yet",
+    "unknownBody": "Try another object, or choose a word yourself.",
+    "confirmOne": "Is this what you are looking at?",
+    "confirmMany": "Which one is it?",
+    "confirmYes": "Yes, that's it",
+    "confirmNo": "No, keep looking",
+    "pickInstead": "Choose a word myself",
+    "modelFailed": "Object recognition did not load",
+    "modelFailedBody": "Check your connection and try again. You can still choose words yourself.",
+    "retry": "Try again",
+    "useRoom": "Explore the room instead",
+    "error": {
+      "denied": {
+        "title": "Camera access is blocked",
+        "body": "Allow the camera for this site in your browser's address bar or settings, then try again."
+      },
+      "missing": {
+        "title": "No camera found",
+        "body": "Connect a camera and try again, or keep learning without one."
+      },
+      "busy": {
+        "title": "The camera is in use",
+        "body": "Close other apps or tabs that use the camera, then try again."
+      },
+      "unsupported": {
+        "title": "This browser cannot open the camera here",
+        "body": "Camera access needs a secure (HTTPS) page and an up-to-date browser."
+      },
+      "unknown": {
+        "title": "The camera did not start",
+        "body": "Try again. If it keeps failing, reload the page or keep learning without a camera."
+      }
+    }
+  },
+  "picker": {
+    "title": "What are you looking at?",
+    "search": "Search for an object",
+    "empty": "No object matches “{{query}}”. Try a simpler word.",
+    "cancel": "Back to the camera"
+  },
+  "room": {
+    "title": "The room",
+    "prompt": "Pick something in the room",
+    "promptBody": "Name its article correctly and it gets its colour.",
+    "solved": "{{known}} of {{count}} coloured in",
+    "complete": "The whole room is in colour",
+    "completeBody": "You can still pick any object to practise it again.",
+    "objectSolved": "{{word}}, coloured in",
+    "leave": "Back to Explore"
+  },
+  "question": {
+    "prompt": "Which article belongs to this word?",
+    "choose": "Choose the article",
+    "keys": "Keys 1, 2 and 3 work too.",
+    "hint": "Show a hint",
+    "hintCost": "With a hint: {{count}} points",
+    "timeLeft_one": "{{count}} second left",
+    "timeLeft_other": "{{count}} seconds left",
+    "correct": "Correct! <de>{{german}}</de> is {{gender}}: <de>{{article}} {{german}}</de>.",
+    "incorrect": "Not quite. The correct article is <de>{{article}} {{german}}</de>.",
+    "timeout": "Time's up! Remember this word for your next review: <de>{{article}} {{german}}</de>.",
+    "alsoCorrect": "Correct! Both are used: <de>{{chosen}} {{german}}</de>, and more often <de>{{article}} {{german}}</de>.",
+    "pointsEarned_one": "+{{count}} point",
+    "pointsEarned_other": "+{{count}} points",
+    "doubled": "Doubled, because you had {{count}} or more in a row.",
+    "addedToReview": "Added to your words to review.",
+    "next": "Keep exploring",
+    "openWord": "Open in Words"
+  },
+  "words": {
+    "title": "Words",
+    "search": "Search in German or English",
+    "clearSearch": "Clear search",
+    "articleFilter": "Article",
+    "statusFilter": "Show",
+    "status": {
+      "all": "All words",
+      "met": "Seen before",
+      "review": "To review",
+      "learned": "Learned"
+    },
+    "count_one": "{{count}} word",
+    "count_other": "{{count}} words",
+    "emptySearch": "No word matches “{{query}}”.",
+    "emptyMet": "Words you answer in Explore show up here.",
+    "emptyReview": "Nothing to review right now. Words you miss are added here.",
+    "emptyLearned": "Open a word and mark it as learned to collect it here.",
+    "emptyFiltered": "No words match these filters.",
+    "resetFilters": "Show all words",
+    "close": "Close",
+    "plural": "Plural",
+    "example": "Example",
+    "why": "Why <de>{{article}}</de>?",
+    "yourWord": "Your word",
+    "markLearned": "Learned",
+    "markReview": "To review",
+    "history": "Right: {{correct}}, missed: {{wrong}}",
+    "historyEmpty": "Not answered yet.",
+    "listen": "Listen",
+    "listenTo": "Listen to {{text}}",
+    "notFound": "This word is not in the list."
+  },
+  "patterns": {
+    "endingE": {
+      "hint": "Look at the ending. Most nouns that end in -e share one gender: think of <de>die Blume</de> and <de>die Straße</de>.",
+      "why": "Most nouns ending in -e are feminine. It is a strong tendency, not a rule: <de>der Käse</de> and <de>das Ende</de> are exceptions."
+    },
+    "endingUng": {
+      "hint": "The suffix -ung works the same way here as in <de>die Wohnung</de> and <de>die Zeitung</de>.",
+      "why": "Nouns formed with the suffix -ung are feminine. This is one of the most reliable patterns. Short words such as <de>der Sprung</de> only look similar."
+    },
+    "endingUr": {
+      "hint": "Many nouns ending in -ur behave like <de>die Natur</de>.",
+      "why": "Many nouns ending in -ur are feminine, such as <de>die Natur</de>. There are exceptions, for example <de>das Abitur</de>."
+    },
+    "endingEr": {
+      "hint": "Many devices and people that end in -er share a gender: think of <de>der Computer</de> and <de>der Lehrer</de>.",
+      "why": "Many nouns ending in -er are masculine, especially devices and people. Not all of them: <de>das Fenster</de> and <de>die Butter</de> are exceptions."
+    },
+    "endingErException": {
+      "hint": "Careful: many nouns ending in -er are masculine, but this one is an exception.",
+      "why": "Many nouns ending in -er are masculine, but this one is an exception. Learn it as a pair with its article."
+    },
+    "endingChen": {
+      "hint": "The ending -chen makes things small, as in <de>das Mädchen</de>.",
+      "why": "Nouns formed with the diminutive ending -chen are neuter, whatever the original word was: <de>das Brot</de>, <de>das Brötchen</de>, but also <de>die Katze</de>, <de>das Kätzchen</de>."
+    },
+    "compound": {
+      "hint": "This is a compound. The last part decides the gender, so ask yourself which article <de>{{base}}</de> takes.",
+      "why": "A compound noun takes the gender of its last part. Here that is <de>{{baseArticle}} {{base}}</de>."
+    },
+    "cutlery": {
+      "hint": "Spoon, fork and knife have three different genders.",
+      "why": "The ending does not help here. Spoon, fork and knife each have their own gender, so learn them as a set: <de>der Löffel, die Gabel, das Messer</de>."
+    },
+    "fruit": {
+      "hint": "Most fruits share a gender: think of <de>die Birne</de> and <de>die Kirsche</de>.",
+      "why": "Most German names of fruits are feminine. <de>Der Apfel</de> and <de>der Pfirsich</de> are the common exceptions."
+    },
+    "fruitException": {
+      "hint": "Most fruits are feminine, but this one is an exception.",
+      "why": "Most German names of fruits are feminine, but <de>der Apfel</de> is a common exception, like <de>der Pfirsich</de>."
+    },
+    "loanword": {
+      "hint": "Many short modern and borrowed words share a gender: think of <de>das Hotel</de> and <de>das Radio</de>.",
+      "why": "Many modern and borrowed words are neuter, such as <de>das Hotel</de>. It is only a tendency: <de>der Computer</de> and <de>die App</de> are not."
+    },
+    "bothArticles": {
+      "hint": "Two articles are accepted for this word.",
+      "why": "Both <de>der Laptop</de> and <de>das Laptop</de> are correct. <de>Der Laptop</de> is more common."
+    },
+    "humanWord": {
+      "why": "Grammatical gender belongs to the word, not to the human being. <de>Der Mensch</de> and <de>die Person</de> can both refer to anyone."
+    },
+    "none": {
+      "why": "No reliable pattern points to the gender here. Learn the article and the noun together, as if they were one word."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageBody": "Changes the interface, explanations and translations. German words stay German, and your progress is kept.",
+    "timed": "Time limit for questions",
+    "timedBody": "You have {{count}} seconds for each question. Turn this off to take as long as you like.",
+    "pointsTitle": "How points work",
+    "pointsCorrect": "A correct article earns {{count}} points.",
+    "pointsHint": "With a hint it earns {{count}} points.",
+    "pointsRun": "After {{count}} correct answers in a row, points are doubled until you miss one.",
+    "dataTitle": "Your progress",
+    "dataBody": "Progress is saved in this browser only. Clearing your browser data removes it.",
+    "reset": "Delete my progress",
+    "resetConfirm": "Delete all points, words to review and learned words? This cannot be undone.",
+    "resetYes": "Delete progress",
+    "resetNo": "Keep it",
+    "resetDone": "Your progress has been deleted."
+  },
+  "notFound": {
+    "title": "There is nothing here",
+    "body": "This page does not exist.",
+    "home": "Go to Home"
+  },
+  "error": {
+    "title": "Something broke",
+    "body": "Reload the page to continue. Your progress is saved.",
+    "reload": "Reload"
+  }
+}
