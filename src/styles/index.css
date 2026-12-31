@@ -141,7 +141,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    /* Not a tiny duration: FitWord measures right after a change, and any transition would delay it. */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
