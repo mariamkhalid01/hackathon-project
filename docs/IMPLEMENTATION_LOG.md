@@ -150,7 +150,12 @@
 - **The app can be installed** on phones and computers, with its own icon and full screen. Browsers with an install dialog get a button on Home and in Settings; iPhones and other browsers get short instructions.
 - **It works without internet** after the first visit: words, practice, the room and progress. The camera works offline once its model (about 18 MB) is saved, either by using the camera once or with the button in Settings.
 - **New versions wait for the learner.** A bar offers the update, but never during a session or in Explore's camera and room.
-- **New icon:** the lens with the three gender shapes. The colour above the app follows the page.
+- **The icon** is the yellow lens on dark purple that the site always had. A version with the three gender shapes was tried and taken back at the owner's request.
+- **The colour above the app** follows the page.
+
+### Fixed afterwards
+
+- With "reduce motion" switched on, long German words were cut off in practice and on word pages. Every style change went through a tiny transition, so the letters were measured too early.
 
 ### Decisions
 
