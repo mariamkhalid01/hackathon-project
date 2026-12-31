@@ -73,6 +73,34 @@
 - Progress is stored in one browser and does not move between devices.
 - With 64 words, a keen learner will have met every word within a week or so.
 
-## Next: phase 3
+## Phase 3: motivation
 
-Levels, streaks, achievements and daily challenges, built on the days and answers saved here.
+### What changed
+
+- **Levels:** level 2 starts at 100 points and each further level takes 100 more than the last. The level is drawn as a lens that gains a side per level.
+- **Rhythm:** the number of days with practice. One day off never breaks it; two in a row start a new one. A twelve-week view shows how close each day came to the goal.
+- **Daily challenge:** seven kinds in a fixed cycle, so no kind follows itself. Finishing one adds 30 points. A challenge session brings in enough fitting words.
+- **Stamps:** twelve achievements, drawn as postage stamps with objects from the room.
+- **Feedback:** a finished challenge, a new level or a new stamp is named right after the answer and in the session summary.
+
+### Decisions
+
+- **A rhythm instead of a streak.** A strict streak punishes one missed evening and makes people practise for the number. There are no reminders, losses or countdowns.
+- **Rewards follow learning.** Flashcards still earn no points, because learners rate themselves; going through cards can only finish the card challenge.
+- **Stamps are read off saved progress** (`src/services/rewards/stamps.ts`) and are kept once earned. Progress from phases 1 and 2 is credited silently.
+- **"Camera" stamps need the camera to recognise the object.** Picking a word from the list does not count.
+- **A level is not a language level.** It measures practice in this app, not A1 or B1.
+
+### What was tested
+
+- `npm run lint`, `npm test` (140 tests) and `npm run build`.
+- In Chromium, both languages, 360 to 1440 px: challenge from start to bonus, level and stamp feedback, upgrade from phase 2 data, the twelve-week view, reset. The checks from phases 1 and 2 again, including the camera with a simulated webcam.
+
+### Not tested
+
+- Still open from before: real phones, Safari, Firefox, pronunciation, screen readers, and a review of the Arabic by a fluent speaker.
+- Whether the pace of levels and stamps feels right over weeks of real use.
+
+## Next: phase 4
+
+Accounts and progress that moves between devices, and more words. Both need a decision first: accounts mean a backend and stored personal data.

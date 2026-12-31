@@ -3,10 +3,11 @@ import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router';
 import {QuestionPanel} from '@/features/explore/QuestionPanel';
 import {usePageTitle} from '@/hooks/usePageTitle';
+import {currentChallenge, FITTING_WORDS, fitsChallenge} from '@/services/rewards/challenge';
 import {today} from '@/lib/day';
 import {buildSession, type SessionKind} from '@/services/learning/session';
 import {allWords, getWord} from '@/services/vocabulary/vocabulary';
-import {useProgress} from '@/store/progress';
+import {useProgress, type ProgressData} from '@/store/progress';
 import {Flashcard} from './Flashcard';
 import {advance, answerCurrent, startSession} from './sessionQueue';
 import {SessionSummary} from './SessionSummary';
@@ -15,14 +16,26 @@ const TITLE_KEYS = {
   review: 'home.reviewTitle',
   articles: 'practice.articlesTitle',
   cards: 'practice.cardsTitle',
+  challenge: 'rewards.challengeTitle',
 } as const satisfies Record<SessionKind, string>;
+
+function chooseWords(kind: SessionKind): string[] {
+  const {words, challenge} = useProgress.getState();
+  const day = today();
+  const ids = allWords().map((word) => word.id);
+  if (kind !== 'challenge') return buildSession(kind, ids, words, day);
+  const {id} = currentChallenge(challenge, day, words, ids.length);
+  const fits = fitsChallenge(id, words, (wordId) => getWord(wordId)?.article);
+  return buildSession(kind, ids, words, day, Math.random, fits && {fits, count: FITTING_WORDS});
+}
 
 /** Give it a `key` per kind: the words are chosen once, when the session starts. */
 export function SessionPage({kind}: {kind: SessionKind}) {
   const {t} = useTranslation();
   usePageTitle(t(TITLE_KEYS[kind]));
-  const [session, setSession] = useState(() =>
-    startSession(buildSession(kind, allWords().map((word) => word.id), useProgress.getState().words, today())));
+  const [session, setSession] = useState(() => startSession(chooseWords(kind)));
+  /** Progress at the start, so the summary can show what the session added. */
+  const [before, setBefore] = useState<ProgressData>(() => useProgress.getState());
 
   const answered = useCallback((correct: boolean) => setSession((current) => answerCurrent(current, correct)), []);
   const next = useCallback(() => setSession(advance), []);
@@ -41,7 +54,12 @@ export function SessionPage({kind}: {kind: SessionKind}) {
   const item = session.items[session.position];
   const word = getWord(item?.wordId);
   if (!item || !word) {
-    return <SessionSummary session={session} onRetry={() => setSession(startSession(session.missed, true))} />;
+    return (
+      <SessionSummary session={session} before={before} onRetry={() => {
+        setBefore(useProgress.getState());
+        setSession(startSession(session.missed, true));
+      }} />
+    );
   }
 
   const {first, position} = session;

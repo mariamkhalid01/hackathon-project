@@ -118,7 +118,7 @@ export function CameraPage() {
 
   const panel = (() => {
     if (step.name === 'question' && word) {
-      return <QuestionPanel key={step.wordId} word={word} onAnswered={markAnswered} onNext={() => resume(step.label)} />;
+      return <QuestionPanel key={step.wordId} word={word} source={step.label ? 'camera' : undefined} onAnswered={markAnswered} onNext={() => resume(step.label)} />;
     }
     if (step.name === 'pick') {
       return <ObjectPicker onCancel={() => resume()} onPick={(wordId) => setStep({name: 'question', wordId, answered: false})} />;

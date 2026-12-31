@@ -28,6 +28,7 @@ export function App() {
               <Route path="practice" element={<PracticePage />} />
               <Route path="practice/review" element={<SessionPage key="review" kind="review" />} />
               <Route path="practice/articles" element={<SessionPage key="articles" kind="articles" />} />
+              <Route path="practice/challenge" element={<SessionPage key="challenge" kind="challenge" />} />
               <Route path="practice/cards" element={<SessionPage key="cards" kind="cards" />} />
               <Route path="progress" element={<ProgressPage />} />
               <Route path="words" element={<VocabularyPage />} />

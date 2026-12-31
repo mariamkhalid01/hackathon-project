@@ -19,6 +19,12 @@ export const config = {
     dailyGoals: [5, 10, 20],
     defaultDailyGoal: 10,
   },
+  rewards: {
+    /** Points for level 2. Every further level takes this many more than the last. */
+    levelStep: 100,
+    /** Bonus for the daily challenge. */
+    challengePoints: 30,
+  },
   detection: {
     /** Pause between two detection passes. Lower is snappier, higher saves battery. */
     intervalMs: 220,

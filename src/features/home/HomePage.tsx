@@ -7,6 +7,7 @@ import {Shape} from '@/components/Shape';
 import {RoomScene} from '@/features/room/RoomScene';
 import {usePageTitle} from '@/hooks/usePageTitle';
 import {GoalLine} from '@/components/GoalLine';
+import {LevelLine} from '@/features/rewards/LevelLine';
 import {today} from '@/lib/day';
 import {dueWords} from '@/services/learning/stats';
 import {allWords} from '@/services/vocabulary/vocabulary';
@@ -72,7 +73,10 @@ export function HomePage() {
             <h2 id="progress-title" className="title">{t('home.progressTitle')}</h2>
             {solvedIds.size === 0 && <p className="mt-3 text-ink-soft">{t('home.progressEmpty')}</p>}
           </div>
-          <GoalLine />
+          <div className="grid gap-6">
+            <LevelLine />
+            <GoalLine />
+          </div>
         </div>
         <ul className="grid md:grid-cols-3">
           {ARTICLES.map((article) => {

@@ -11,6 +11,10 @@ import {accuracyByArticle, commonMixup, recentDays, wordsPerStep} from '@/servic
 import {allWords} from '@/services/vocabulary/vocabulary';
 import {useProgress} from '@/store/progress';
 import {useSettings} from '@/store/settings';
+import {LevelLine} from '@/features/rewards/LevelLine';
+import {StampAlbum} from '@/features/rewards/StampAlbum';
+import {rhythmFor} from '@/services/rewards/rhythm';
+import {WeeksChart} from './WeeksChart';
 import {DaysChart} from './DaysChart';
 
 const DAYS_SHOWN = 14;
@@ -44,6 +48,7 @@ export function ProgressPage() {
     );
   }
 
+  const rhythm = rhythmFor(days, today());
   const mixup = commonMixup(mixups);
   const steps = wordsPerStep(words);
   const most = Math.max(1, ...steps);
@@ -52,6 +57,22 @@ export function ProgressPage() {
   return (
     <div className="page pt-6 pb-20 md:pt-10">
       <h1 className="headline mb-10">{t('progress.title')}</h1>
+
+      <Section title={t('rewards.levelTitle')} body={t('rewards.levelBody')}>
+        <LevelLine />
+      </Section>
+
+      <Section title={t('rewards.rhythmTitle')} body={t('rewards.rhythmBody')}>
+        <p className="mb-6 flex flex-wrap items-baseline gap-x-4">
+          <span className="font-display text-4xl font-[780]">{t('rewards.rhythmDays', {count: rhythm.days})}</span>
+          {rhythm.best > rhythm.days && <span>{t('rewards.rhythmBest', {count: rhythm.best})}</span>}
+        </p>
+        <WeeksChart log={days} day={today()} goal={goal} />
+      </Section>
+
+      <Section title={t('rewards.stampsTitle')} body={t('rewards.stampsBody')}>
+        <StampAlbum />
+      </Section>
 
       <Section title={t('progress.daysTitle')}>
         <DaysChart days={recentDays(days, today(), DAYS_SHOWN)} goal={goal} />

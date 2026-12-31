@@ -2,6 +2,7 @@ import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router';
 import {GoalLine} from '@/components/GoalLine';
 import {Shape} from '@/components/Shape';
+import {ChallengePanel} from '@/features/rewards/ChallengePanel';
 import {usePageTitle} from '@/hooks/usePageTitle';
 import {useRelativeDay} from '@/hooks/useRelativeDay';
 import {today} from '@/lib/day';
@@ -35,7 +36,8 @@ export function PracticePage() {
           <GoalLine />
         </div>
       </section>
-      <div className="grid md:grid-cols-2">
+      <div className="grid lg:grid-cols-3">
+        <ChallengePanel className="bg-white px-[clamp(1.25rem,4vw,4rem)] py-10" />
         <section className="grid content-between justify-items-start gap-8 bg-ink px-[clamp(1.25rem,4vw,4rem)] py-10 text-white">
           <div className="grid gap-3">
             <span aria-hidden="true" className="mb-2 flex gap-2 text-sun">

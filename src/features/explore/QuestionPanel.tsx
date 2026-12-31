@@ -8,9 +8,9 @@ import {ShapeAnswers} from '@/components/ShapeAnswers';
 import {ShapeReveal} from '@/components/ShapeReveal';
 import {config} from '@/config/app';
 import {useStageWordSize} from '@/hooks/useStageWordSize';
-import type {AnswerScore} from '@/services/learning/scoring';
 import {isAcceptedArticle} from '@/services/vocabulary/vocabulary';
-import {useProgress} from '@/store/progress';
+import {OutcomeLines} from '@/features/rewards/OutcomeLines';
+import {useProgress, type AnswerOutcome} from '@/store/progress';
 import {useSettings} from '@/store/settings';
 import type {Article, GenderPattern, Locale, VocabularyEntry} from '@/types/vocabulary';
 import {PatternText} from './PatternText';
@@ -22,7 +22,7 @@ interface Result {
   /** Null when the time ran out. */
   chosen: Article | null;
   correct: boolean;
-  score: AnswerScore;
+  score: AnswerOutcome;
 }
 
 interface QuestionPanelProps {
@@ -34,10 +34,11 @@ interface QuestionPanelProps {
   layout?: 'strip' | 'stage';
   /** The word was missed earlier in this session, so its answer has just been shown. */
   repeat?: boolean;
+  source?: 'camera';
 }
 
 /** One question from start to explanation. Remount it (via `key`) for the next one. */
-export function QuestionPanel({word, onAnswered, onNext, nextLabel, layout = 'strip', repeat = false}: QuestionPanelProps) {
+export function QuestionPanel({word, onAnswered, onNext, nextLabel, layout = 'strip', repeat = false, source}: QuestionPanelProps) {
   const {t, i18n} = useTranslation();
   const stageSize = useStageWordSize();
   const stage = layout === 'stage';
@@ -53,9 +54,9 @@ export function QuestionPanel({word, onAnswered, onNext, nextLabel, layout = 'st
     if (done.current) return;
     done.current = true;
     const correct = chosen !== null && isAcceptedArticle(word, chosen);
-    setResult({chosen, correct, score: recordAnswer(word.id, {correct, usedHint: hintShown, chosen, scored: !repeat})});
+    setResult({chosen, correct, score: recordAnswer(word.id, {correct, usedHint: hintShown, chosen, scored: !repeat, source})});
     onAnswered(correct);
-  }, [word, hintShown, repeat, recordAnswer, onAnswered]);
+  }, [word, hintShown, repeat, source, recordAnswer, onAnswered]);
 
   const answered = result !== null;
   useEffect(() => {
@@ -122,6 +123,7 @@ export function QuestionPanel({word, onAnswered, onNext, nextLabel, layout = 'st
               : t('question.pointsEarned', {count: score.points})}
             {score.doubled && <> {t('question.doubled', {count: config.scoring.runForDouble})}</>}
           </p>
+          <OutcomeLines outcome={score} />
         </div>
         <div className={`grid gap-4 ${stage ? 'gap-x-16 md:grid-cols-[1.3fr_1fr]' : ''}`}>
           <p className="max-w-[60ch]"><PatternText word={word} part="why" /></p>

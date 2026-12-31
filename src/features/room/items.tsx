@@ -239,5 +239,3 @@ export const ROOM_ITEMS: readonly RoomItem[] = [
     ),
   },
 ];
-
-export const ROOM_WORD_IDS: readonly string[] = ROOM_ITEMS.map((item) => item.id);

@@ -10,7 +10,7 @@ describe('progress', () => {
 
   it('gives 10 points, 5 with a hint, doubled from the fourth in a row', () => {
     expect([answer(true).points, answer(true, true).points, answer(true).points]).toEqual([10, 5, 10]);
-    expect(answer(true)).toEqual({points: 20, doubled: true});
+    expect(answer(true)).toMatchObject({points: 20, doubled: true, newLevel: null});
     expect(useProgress.getState()).toMatchObject({points: 45, run: 4});
   });
   it('ends the run and queues the word for review after a miss', () => {
@@ -25,7 +25,8 @@ describe('progress', () => {
   });
   it('survives damaged storage', () => {
     for (const bad of [null, 'x', [], {words: 'x', points: 'NaN'}]) {
-      expect(sanitizeProgress(bad)).toEqual({words: {}, points: 0, run: 0, days: {}, mixups: {}});
+      expect(sanitizeProgress(bad)).toEqual({words: {}, points: 0, run: 0, days: {}, mixups: {},
+        bestRun: 0, found: [], challenge: null, challengesDone: 0, stamps: []});
     }
     const {words, points} = sanitizeProgress({points: -4, words: {tisch: {correct: 2, mark: 'odd'}, gone: {correct: 1}}});
     expect(points).toBe(0);
