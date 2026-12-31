@@ -21,11 +21,13 @@ export type GenderPattern =
   | 'fruit'
   | 'fruitException'
   | 'loanword'
+  | 'loanwordException'
   | 'bothArticles'
   | 'humanWord'
   | 'endingEl'
   | 'endingIch'
   | 'endingEn'
+  | 'endingAnt'
   | 'endingA'
   | 'oneSyllable'
   | 'oneSyllableException';
@@ -51,6 +53,8 @@ export interface VocabularyEntry {
   pattern: GenderPattern;
   /** For compounds: the final part that decides the gender. */
   base?: {article: Article; german: string};
+  /** Not needed in everyday life. Practice brings these in last. */
+  rare?: boolean;
   /** German example, always in the nominative so the article is the one being learned. */
   example: string;
   translations: Record<Locale, LocalizedWord>;

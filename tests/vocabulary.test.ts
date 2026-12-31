@@ -29,8 +29,20 @@ describe('vocabulary data', () => {
     }
   });
 
+  it('does not give the answer away in a hint', () => {
+    for (const word of WORDS) {
+      const pattern = en.patterns[word.pattern];
+      expect('hint' in pattern ? pattern.hint : '', word.german).not.toMatch(new RegExp(`(der|die|das) ${word.german}<`));
+    }
+  });
+
+  it('explains two accepted articles wherever there are two', () => {
+    for (const word of WORDS) expect(word.pattern === 'bothArticles', word.german).toBe(word.alsoAccepted !== undefined);
+  });
+
   it('applies ending patterns only to words with that ending', () => {
-    const endings = {endingE: 'e', endingUng: 'ung', endingUr: 'ur', endingEr: 'er', endingErException: 'er', endingChen: 'chen'};
+    const endings = {endingE: 'e', endingUng: 'ung', endingUr: 'ur', endingEr: 'er', endingErException: 'er', endingChen: 'chen',
+      endingEl: 'el', endingEn: 'en', endingIch: 'ich', endingA: 'a', endingAnt: 'ant'};
     for (const word of WORDS) {
       const ending = endings[word.pattern as keyof typeof endings];
       if (ending) expect(word.german.endsWith(ending), word.german).toBe(true);
@@ -57,8 +69,12 @@ describe('label mapping', () => {
     }
   });
 
+  it('has a word for everything the model can recognise', () => {
+    expect(labels.filter((label) => wordIdsForLabel(label).length === 0)).toEqual([]);
+  });
+
   it('does not guess for unmapped labels', () => {
-    expect(wordIdsForLabel('zebra')).toEqual([]);
+    expect(wordIdsForLabel('unicorn')).toEqual([]);
     expect(wordIdsForLabel('constructor')).toEqual([]);
   });
 

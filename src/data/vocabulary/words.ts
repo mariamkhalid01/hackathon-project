@@ -1,7 +1,7 @@
 import type {Article, GenderPattern, VocabularyEntry} from '@/types/vocabulary';
 
 /**
- * Curated starter vocabulary. Everyday objects only, each checked by hand.
+ * Curated vocabulary: everyday objects, plus everything the camera can recognise.
  * Example sentences keep the noun in the nominative singular so the article
  * shown is always the one the learner is memorising.
  */
@@ -12,6 +12,7 @@ interface Extra {
   plural?: string;
   base?: [Article, string];
   alsoAccepted?: Article[];
+  rare?: boolean;
 }
 
 function word(
@@ -36,6 +37,7 @@ function word(
     },
     plural: extra.plural,
     alsoAccepted: extra.alsoAccepted,
+    rare: extra.rare,
     base: extra.base && {article: extra.base[0], german: extra.base[1]},
   };
 }
@@ -70,6 +72,12 @@ export const WORDS: readonly VocabularyEntry[] = [
     ['vase', 'The vase is empty.'], ['مزهرية', 'المزهرية فارغة.'], {plural: 'Vasen'}),
   word('pflanze', 'die', 'Pflanze', 'endingE', 'Die Pflanze braucht Wasser.',
     ['plant', 'The plant needs water.'], ['نبتة', 'النبتة تحتاج إلى الماء.'], {plural: 'Pflanzen'}),
+  word('spiegel', 'der', 'Spiegel', 'endingEl', 'Der Spiegel hängt im Flur.',
+    ['mirror', 'The mirror is hanging in the hallway.'], ['مرآة', 'المرآة معلقة في الممر.'], {plural: 'Spiegel'}),
+  word('decke', 'die', 'Decke', 'endingE', 'Die Decke ist warm.',
+    ['blanket', 'The blanket is warm.'], ['بطانية', 'البطانية دافئة.'], {plural: 'Decken'}),
+  word('kerze', 'die', 'Kerze', 'endingE', 'Die Kerze brennt.',
+    ['candle', 'The candle is burning.'], ['شمعة', 'الشمعة مشتعلة.'], {plural: 'Kerzen'}),
 
   // Kitchen and bathroom
   word('tasse', 'die', 'Tasse', 'endingE', 'Die Tasse ist noch heiß.',
@@ -106,6 +114,22 @@ export const WORDS: readonly VocabularyEntry[] = [
     ['toilet', 'The toilet is free.'], ['مرحاض', 'المرحاض شاغر.'], {plural: 'Toiletten'}),
   word('zahnbuerste', 'die', 'Zahnbürste', 'compound', 'Die Zahnbürste ist grün.',
     ['toothbrush', 'The toothbrush is green.'], ['فرشاة أسنان', 'فرشاة الأسنان خضراء.'], {plural: 'Zahnbürsten', base: ['die', 'Bürste']}),
+  word('teller', 'der', 'Teller', 'endingEr', 'Der Teller ist noch leer.',
+    ['plate', 'The plate is still empty.'], ['طبق', 'الطبق ما زال فارغًا.'], {plural: 'Teller'}),
+  word('topf', 'der', 'Topf', 'oneSyllable', 'Der Topf steht auf dem Herd.',
+    ['pot', 'The pot is on the stove.'], ['قِدر', 'القِدر على الموقد.'], {plural: 'Töpfe'}),
+  word('pfanne', 'die', 'Pfanne', 'endingE', 'Die Pfanne ist heiß.',
+    ['frying pan', 'The frying pan is hot.'], ['مقلاة', 'المقلاة ساخنة.'], {plural: 'Pfannen'}),
+  word('herd', 'der', 'Herd', 'oneSyllable', 'Der Herd ist aus.',
+    ['stove', 'The stove is off.'], ['موقد', 'الموقد مطفأ.'], {plural: 'Herde'}),
+  word('seife', 'die', 'Seife', 'endingE', 'Die Seife riecht gut.',
+    ['soap', 'The soap smells good.'], ['صابونة', 'رائحة الصابونة طيبة.'], {plural: 'Seifen'}),
+  word('handtuch', 'das', 'Handtuch', 'compound', 'Das Handtuch ist noch feucht.',
+    ['towel', 'The towel is still damp.'], ['منشفة', 'المنشفة ما زالت رطبة.'], {plural: 'Handtücher', base: ['das', 'Tuch']}),
+  word('dusche', 'die', 'Dusche', 'endingE', 'Die Dusche ist kalt.',
+    ['shower', 'The shower is cold.'], ['دُش', 'الدُّش بارد.'], {plural: 'Duschen'}),
+  word('foehn', 'der', 'Föhn', 'oneSyllable', 'Der Föhn ist sehr laut.',
+    ['hair dryer', 'The hair dryer is very loud.'], ['مجفف شعر', 'مجفف الشعر صوته عالٍ جدًا.'], {plural: 'Föhne'}),
 
   // Food
   word('apfel', 'der', 'Apfel', 'fruitException', 'Der Apfel ist rot.',
@@ -122,6 +146,22 @@ export const WORDS: readonly VocabularyEntry[] = [
     ['pizza', 'The pizza is ready.'], ['بيتزا', 'البيتزا جاهزة.'], {plural: 'Pizzas'}),
   word('broetchen', 'das', 'Brötchen', 'endingChen', 'Das Brötchen ist noch warm.',
     ['bread roll', 'The bread roll is still warm.'], ['خبز صغير', 'الخبز الصغير ما زال دافئًا.'], {plural: 'Brötchen'}),
+  word('sandwich', 'das', 'Sandwich', 'bothArticles', 'Das Sandwich ist mit Käse.',
+    ['sandwich', 'The sandwich has cheese in it.'], ['شطيرة', 'الشطيرة بالجبن.'], {plural: 'Sandwiches', alsoAccepted: ['der']}),
+  word('hotdog', 'der', 'Hotdog', 'bothArticles', 'Der Hotdog ist heiß.',
+    ['hot dog', 'The hot dog is hot.'], ['هوت دوغ', 'الهوت دوغ ساخن.'], {plural: 'Hotdogs', alsoAccepted: ['das']}),
+  word('donut', 'der', 'Donut', 'loanwordException', 'Der Donut ist süß.',
+    ['doughnut', 'The doughnut is sweet.'], ['دونات', 'الدونات حلوة.'], {plural: 'Donuts'}),
+  word('brokkoli', 'der', 'Brokkoli', 'loanwordException', 'Der Brokkoli ist grün.',
+    ['broccoli', 'The broccoli is green.'], ['بروكلي', 'البروكلي أخضر.']),
+  word('tomate', 'die', 'Tomate', 'endingE', 'Die Tomate ist rot.',
+    ['tomato', 'The tomato is red.'], ['حبة طماطم', 'حبة الطماطم حمراء.'], {plural: 'Tomaten'}),
+  word('kartoffel', 'die', 'Kartoffel', 'endingEl', 'Die Kartoffel ist noch hart.',
+    ['potato', 'The potato is still hard.'], ['حبة بطاطس', 'حبة البطاطس ما زالت قاسية.'], {plural: 'Kartoffeln'}),
+  word('ei', 'das', 'Ei', 'oneSyllableException', 'Das Ei ist weich gekocht.',
+    ['egg', 'The egg is soft-boiled.'], ['بيضة', 'البيضة نصف مسلوقة.'], {plural: 'Eier'}),
+  word('brot', 'das', 'Brot', 'oneSyllableException', 'Das Brot ist frisch.',
+    ['bread', 'The bread is fresh.'], ['خبز', 'الخبز طازج.'], {plural: 'Brote'}),
 
   // Technology
   word('laptop', 'der', 'Laptop', 'bothArticles', 'Der Laptop ist ziemlich alt.',
@@ -160,6 +200,44 @@ export const WORDS: readonly VocabularyEntry[] = [
     ['teddy bear', 'The teddy bear is sitting on the bed.'], ['دمية دب', 'دمية الدب جالسة على السرير.'], {plural: 'Teddybären', base: ['der', 'Bär']}),
   word('ball', 'der', 'Ball', 'oneSyllable', 'Der Ball ist rund.',
     ['ball', 'The ball is round.'], ['كرة', 'الكرة مستديرة.'], {plural: 'Bälle'}),
+  word('schluessel', 'der', 'Schlüssel', 'endingEl', 'Der Schlüssel ist in der Tasche.',
+    ['key', 'The key is in the bag.'], ['مفتاح', 'المفتاح في الحقيبة.'], {plural: 'Schlüssel'}),
+  word('brille', 'die', 'Brille', 'endingE', 'Die Brille ist neu.',
+    ['glasses', 'The glasses are new.'], ['نظارة', 'النظارة جديدة.'], {plural: 'Brillen'}),
+  word('stift', 'der', 'Stift', 'oneSyllable', 'Der Stift schreibt nicht mehr.',
+    ['pen', 'The pen no longer writes.'], ['قلم', 'القلم لم يعد يكتب.'], {plural: 'Stifte'}),
+
+  // Clothes
+  word('schuh', 'der', 'Schuh', 'oneSyllable', 'Der Schuh ist zu eng.',
+    ['shoe', 'The shoe is too tight.'], ['حذاء', 'الحذاء ضيق جدًا.'], {plural: 'Schuhe'}),
+  word('hemd', 'das', 'Hemd', 'oneSyllableException', 'Das Hemd ist weiß.',
+    ['shirt', 'The shirt is white.'], ['قميص', 'القميص أبيض.'], {plural: 'Hemden'}),
+  word('jacke', 'die', 'Jacke', 'endingE', 'Die Jacke ist warm.',
+    ['jacket', 'The jacket is warm.'], ['سترة', 'السترة دافئة.'], {plural: 'Jacken'}),
+  word('hose', 'die', 'Hose', 'endingE', 'Die Hose ist zu lang.',
+    ['trousers', 'The trousers are too long.'], ['بنطال', 'البنطال طويل جدًا.'], {plural: 'Hosen'}),
+  word('kleid', 'das', 'Kleid', 'oneSyllableException', 'Das Kleid ist schön.',
+    ['dress', 'The dress is beautiful.'], ['فستان', 'الفستان جميل.'], {plural: 'Kleider'}),
+
+  // Sport and play
+  word('ski', 'der', 'Ski', 'oneSyllable', 'Der Ski ist zu kurz.',
+    ['ski', 'The ski is too short.'], ['زلاجة ثلج', 'زلاجة الثلج قصيرة جدًا.'], {plural: 'Skier'}),
+  word('snowboard', 'das', 'Snowboard', 'loanword', 'Das Snowboard ist neu.',
+    ['snowboard', 'The snowboard is new.'], ['لوح تزلج على الثلج', 'لوح التزلج على الثلج جديد.'], {plural: 'Snowboards', rare: true}),
+  word('skateboard', 'das', 'Skateboard', 'loanword', 'Das Skateboard ist im Keller.',
+    ['skateboard', 'The skateboard is in the basement.'], ['لوح تزلج بعجلات', 'لوح التزلج بعجلات في القبو.'], {plural: 'Skateboards'}),
+  word('surfbrett', 'das', 'Surfbrett', 'compound', 'Das Surfbrett liegt am Strand.',
+    ['surfboard', 'The surfboard is on the beach.'], ['لوح ركوب الأمواج', 'لوح ركوب الأمواج على الشاطئ.'], {plural: 'Surfbretter', base: ['das', 'Brett'], rare: true}),
+  word('drachen', 'der', 'Drachen', 'endingEn', 'Der Drachen fliegt sehr hoch.',
+    ['kite', 'The kite is flying very high.'], ['طائرة ورقية', 'الطائرة الورقية تحلّق عاليًا جدًا.'], {plural: 'Drachen'}),
+  word('frisbeescheibe', 'die', 'Frisbeescheibe', 'compound', 'Die Frisbeescheibe liegt im Gras.',
+    ['frisbee', 'The frisbee is lying in the grass.'], ['قرص فريسبي', 'قرص الفريسبي على العشب.'], {plural: 'Frisbeescheiben', base: ['die', 'Scheibe'], rare: true}),
+  word('tennisschlaeger', 'der', 'Tennisschläger', 'compound', 'Der Tennisschläger ist leicht.',
+    ['tennis racket', 'The tennis racket is light.'], ['مضرب تنس', 'مضرب التنس خفيف.'], {plural: 'Tennisschläger', base: ['der', 'Schläger']}),
+  word('baseballschlaeger', 'der', 'Baseballschläger', 'compound', 'Der Baseballschläger ist aus Holz.',
+    ['baseball bat', 'The baseball bat is made of wood.'], ['مضرب بيسبول', 'مضرب البيسبول مصنوع من الخشب.'], {plural: 'Baseballschläger', base: ['der', 'Schläger'], rare: true}),
+  word('baseballhandschuh', 'der', 'Baseballhandschuh', 'compound', 'Der Baseballhandschuh ist aus Leder.',
+    ['baseball glove', 'The baseball glove is made of leather.'], ['قفاز بيسبول', 'قفاز البيسبول مصنوع من الجلد.'], {plural: 'Baseballhandschuhe', base: ['der', 'Handschuh'], rare: true}),
 
   // People, animals and the street
   word('mensch', 'der', 'Mensch', 'humanWord', 'Der Mensch braucht Schlaf.',
@@ -180,4 +258,38 @@ export const WORDS: readonly VocabularyEntry[] = [
     ['bus', 'The bus is coming soon.'], ['حافلة', 'الحافلة ستصل قريبًا.'], {plural: 'Busse'}),
   word('zug', 'der', 'Zug', 'oneSyllable', 'Der Zug ist pünktlich.',
     ['train', 'The train is on time.'], ['قطار', 'القطار في موعده.'], {plural: 'Züge'}),
+  word('motorrad', 'das', 'Motorrad', 'compound', 'Das Motorrad ist laut.',
+    ['motorcycle', 'The motorcycle is loud.'], ['دراجة نارية', 'الدراجة النارية صوتها عالٍ.'], {plural: 'Motorräder', base: ['das', 'Rad']}),
+  word('lastwagen', 'der', 'Lastwagen', 'compound', 'Der Lastwagen fährt langsam.',
+    ['lorry', 'The lorry is driving slowly.'], ['شاحنة', 'الشاحنة تسير ببطء.'], {plural: 'Lastwagen', base: ['der', 'Wagen']}),
+  word('flugzeug', 'das', 'Flugzeug', 'compound', 'Das Flugzeug landet gleich.',
+    ['aeroplane', 'The aeroplane is about to land.'], ['طائرة', 'الطائرة ستهبط بعد قليل.'], {plural: 'Flugzeuge', base: ['das', 'Zeug']}),
+  word('boot', 'das', 'Boot', 'oneSyllableException', 'Das Boot liegt am Ufer.',
+    ['boat', 'The boat is on the shore.', 'small, for a few people'], ['قارب', 'القارب على الضفة.', 'صغير، لعدد قليل من الأشخاص'], {plural: 'Boote'}),
+  word('schiff', 'das', 'Schiff', 'oneSyllableException', 'Das Schiff ist riesig.',
+    ['ship', 'The ship is huge.', 'large, for the sea or big rivers'], ['سفينة', 'السفينة ضخمة.', 'كبيرة، للبحر أو الأنهار الكبيرة'], {plural: 'Schiffe'}),
+  word('ampel', 'die', 'Ampel', 'endingEl', 'Die Ampel ist rot.',
+    ['traffic light', 'The traffic light is red.'], ['إشارة مرور', 'إشارة المرور حمراء.'], {plural: 'Ampeln'}),
+  word('stoppschild', 'das', 'Stoppschild', 'compound', 'Das Stoppschild steht an der Kreuzung.',
+    ['stop sign', 'The stop sign is at the junction.'], ['لافتة قف', 'لافتة قف عند التقاطع.'], {plural: 'Stoppschilder', base: ['das', 'Schild']}),
+  word('parkuhr', 'die', 'Parkuhr', 'compound', 'Die Parkuhr nimmt nur Münzen.',
+    ['parking meter', 'The parking meter only takes coins.'], ['عدّاد موقف السيارات', 'عدّاد موقف السيارات لا يقبل إلا النقود المعدنية.'], {plural: 'Parkuhren', base: ['die', 'Uhr'], rare: true}),
+  word('hydrant', 'der', 'Hydrant', 'endingAnt', 'Der Hydrant ist rot.',
+    ['fire hydrant', 'The fire hydrant is red.'], ['صنبور إطفاء', 'صنبور الإطفاء أحمر.'], {plural: 'Hydranten', rare: true}),
+
+  // Farm and wild animals
+  word('pferd', 'das', 'Pferd', 'oneSyllableException', 'Das Pferd ist braun.',
+    ['horse', 'The horse is brown.'], ['حصان', 'الحصان بنّي.'], {plural: 'Pferde'}),
+  word('schaf', 'das', 'Schaf', 'oneSyllableException', 'Das Schaf frisst Gras.',
+    ['sheep', 'The sheep is eating grass.'], ['خروف', 'الخروف يأكل العشب.'], {plural: 'Schafe'}),
+  word('kuh', 'die', 'Kuh', 'oneSyllableException', 'Die Kuh steht auf der Wiese.',
+    ['cow', 'The cow is standing in the meadow.'], ['بقرة', 'البقرة تقف في المرج.'], {plural: 'Kühe'}),
+  word('elefant', 'der', 'Elefant', 'endingAnt', 'Der Elefant ist sehr groß.',
+    ['elephant', 'The elephant is very big.'], ['فيل', 'الفيل كبير جدًا.'], {plural: 'Elefanten'}),
+  word('baer', 'der', 'Bär', 'oneSyllable', 'Der Bär schläft im Winter.',
+    ['bear', 'The bear sleeps in winter.'], ['دب', 'الدب ينام في الشتاء.'], {plural: 'Bären'}),
+  word('zebra', 'das', 'Zebra', 'loanword', 'Das Zebra hat Streifen.',
+    ['zebra', 'The zebra has stripes.'], ['حمار وحشي', 'للحمار الوحشي خطوط.'], {plural: 'Zebras'}),
+  word('giraffe', 'die', 'Giraffe', 'endingE', 'Die Giraffe hat einen langen Hals.',
+    ['giraffe', 'The giraffe has a long neck.'], ['زرافة', 'للزرافة رقبة طويلة.'], {plural: 'Giraffen'}),
 ];

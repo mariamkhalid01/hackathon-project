@@ -2,6 +2,7 @@ import type {WordProgress, WordProgressMap} from '@/store/progress';
 import {isDue, hasMet} from '@/store/progress';
 import type {Day} from '@/lib/day';
 import {config} from '@/config/app';
+import {getWord} from '@/services/vocabulary/vocabulary';
 
 export type SessionKind = 'review' | 'articles' | 'cards' | 'challenge';
 
@@ -26,7 +27,7 @@ const weakness = (progress: WordProgress | undefined) => progress?.step ?? 0;
  * Picks the words for a session.
  *
  * `review` holds only what is due. The others fill up to ten words: due
- * words first, then new ones, then those on the lowest step.
+ * words first, then new ones (everyday words before rare ones), then those on the lowest step.
  */
 export function buildSession(
   kind: SessionKind,
@@ -41,7 +42,8 @@ export function buildSession(
   if (kind === 'review') return due.slice(0, config.practice.maxReview);
 
   const active = pool.filter((id) => progress[id]?.mark !== 'learned' && !due.includes(id));
-  const fresh = active.filter((id) => !hasMet(progress[id]));
+  const isRare = (id: string) => Number(getWord(id)?.rare ?? false);
+  const fresh = active.filter((id) => !hasMet(progress[id])).sort((a, b) => isRare(a) - isRare(b));
   const known = active
     .filter((id) => hasMet(progress[id]))
     .sort((a, b) => weakness(progress[a]) - weakness(progress[b]));

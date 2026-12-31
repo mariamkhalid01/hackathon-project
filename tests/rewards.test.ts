@@ -76,6 +76,16 @@ describe('daily challenge', () => {
   });
 });
 
+describe('new words', () => {
+  it('come in everyday words first, then rare ones', () => {
+    const rare = allWords().filter((word) => word.rare).map((word) => word.id);
+    const progress = sanitizeProgress({words: Object.fromEntries(ids.filter((id) => !rare.includes(id)).map((id) => [id, {correct: 1, lastAnsweredAt: 1, step: 1, dueOn: addDays(DAY, 1)}]))}).words;
+    expect(rare.length).toBeGreaterThan(0);
+    for (let i = 0; i < 20; i++) expect(buildSession('articles', ids, {}, DAY).filter((id) => rare.includes(id))).toEqual([]);
+    expect(buildSession('articles', ids, progress, DAY)).toEqual(expect.arrayContaining(rare));
+  });
+});
+
 describe('rewards in the store', () => {
   beforeEach(() => {
     vi.useFakeTimers();

@@ -20,7 +20,7 @@ export function wordsById(ids: readonly string[]): VocabularyEntry[] {
 }
 
 /** These say that there is no rule, so other words with them teach nothing. */
-const NO_SHARED_RULE: readonly GenderPattern[] = ['endingEl', 'oneSyllableException', 'humanWord', 'cutlery'];
+const NO_SHARED_RULE: readonly GenderPattern[] = ['endingEl', 'oneSyllableException', 'loanwordException', 'bothArticles', 'humanWord', 'cutlery'];
 
 /** Up to three other words whose gender has the same explanation. */
 export function relatedWords(entry: VocabularyEntry): VocabularyEntry[] {

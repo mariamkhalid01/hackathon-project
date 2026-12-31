@@ -101,6 +101,30 @@
 - Still open from before: real phones, Safari, Firefox, pronunciation, screen readers, and a review of the Arabic by a fluent speaker.
 - Whether the pace of levels and stamps feels right over weeks of real use.
 
-## Next: phase 4
+## Words, batch 1
 
-Accounts and progress that moves between devices, and more words. Both need a decision first: accounts mean a backend and stored personal data.
+### What changed
+
+- **116 words instead of 64.** The camera now has a German word for all 80 kinds of object the model recognises. The rest are everyday things from the kitchen, bathroom and wardrobe.
+- **Two accepted articles** are explained with the word itself, so *Sandwich* and *Hotdog* work like *Laptop*.
+- **New explanations** for nouns in -ant and for borrowed words that are not neuter.
+
+### Decisions
+
+- **Rare words come last in practice.** The model knows seven objects a learner hardly needs, such as *Hydrant*. They are marked `rare`.
+- **The stamp "Every word" now needs all 116.** Whoever has it already keeps it.
+- **Batches rather than one big list,** so that a German and an Arabic speaker can read each one.
+
+### What was tested
+
+- Genders and plurals of all 116 words were compared with Wiktionary data (the `german-nouns` package, used for the check only). *Frisbeescheibe* and *Baseballhandschuh* are not listed there; their final parts are.
+- New tests: every model label has a word, hints never contain the answer, rare words come last.
+
+### Not tested
+
+- Example sentences, Arabic translations and the claims about which article is more common have not been reviewed by fluent speakers.
+- Recognition of the new objects by a real camera.
+
+## Next
+
+More words by topic (school, city, food), then phase 4: progress that moves between devices. That needs a decision first, because accounts mean a backend and stored personal data.
