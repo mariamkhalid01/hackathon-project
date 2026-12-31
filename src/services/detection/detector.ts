@@ -1,3 +1,4 @@
+import {MODEL_URL} from '@/services/pwa/cameraModel';
 import type {Detection} from './tracker';
 
 export interface ObjectDetector {
@@ -16,7 +17,7 @@ async function load(): Promise<ObjectDetector> {
     import('@tensorflow/tfjs-backend-cpu'),
   ]);
   await tf.ready();
-  const model = await cocoSsd.load({base: 'lite_mobilenet_v2'});
+  const model = await cocoSsd.load({base: 'lite_mobilenet_v2', modelUrl: MODEL_URL});
   return {
     async detect(video) {
       const predictions = await model.detect(video);

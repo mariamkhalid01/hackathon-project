@@ -143,6 +143,35 @@
 
 - The texts still need to be read by an Egyptian speaker.
 
+## Installable app
+
+### What changed
+
+- **The app can be installed** on phones and computers, with its own icon and full screen. Browsers with an install dialog get a button on Home and in Settings; iPhones and other browsers get short instructions.
+- **It works without internet** after the first visit: words, practice, the room and progress. The camera works offline once its model (about 18 MB) is saved, either by using the camera once or with the button in Settings.
+- **New versions wait for the learner.** A bar offers the update, but never during a session or in Explore's camera and room.
+- **New icon:** the lens with the three gender shapes. The colour above the app follows the page.
+
+### Decisions
+
+- **`vite-plugin-pwa` (Workbox) instead of a hand-written service worker.** Mistakes there can lock people into an old version. It is only used at build time, apart from about 16 KB of Workbox code. No new service is involved.
+- **The model is not downloaded unasked,** because 18 MB matter on mobile data.
+- **An installed app asks the browser to keep its data.** Browsers may refuse.
+
+### What was tested
+
+- `npm run lint`, `npm test` (202 tests) and `npm run build`.
+- In Chromium: installability, every offline case above with the server switched off, a broken and repeated model download, recognition offline with a simulated webcam, and an update to a second version. The layouts at 360 px in both languages, with simulated iPhone and install dialog. The earlier checks again.
+
+### Not tested
+
+- Installing on a real Android phone or iPhone, and the camera inside the installed app.
+
+### Known limits
+
+- On iPhones the installed app keeps its own progress, separate from Safari. The app says so. Accounts, or an export, would solve it.
+- `npm audit` reports 5 low or moderate findings in build tools, none in what is delivered to learners.
+
 ## Next
 
 More words by topic (school, city, food), then phase 4: progress that moves between devices. That needs a decision first, because accounts mean a backend and stored personal data.

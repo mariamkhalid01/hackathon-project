@@ -1,3 +1,5 @@
+import {InstallApp} from '@/features/install/InstallApp';
+import {useInstallWay} from '@/store/pwa';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router';
@@ -46,6 +48,7 @@ export function HomePage() {
     () => new Set(allWords().filter((word) => isSolved(words[word.id])).map((word) => word.id)),
     [words],
   );
+  const way = useInstallWay();
   const review = dueWords(allWords(), words, today());
 
   return (
@@ -115,6 +118,15 @@ export function HomePage() {
               ))}
             </ul>
             <Link to="/practice/review" className="btn btn-ink mt-6">{t('home.reviewAll')}</Link>
+          </div>
+        )}
+        {(way === 'prompt' || way === 'ios') && (
+          <div className="page grid gap-x-16 gap-y-6 border-t-2 border-ink py-14 md:grid-cols-[1.9fr_1fr] md:items-center">
+            <div>
+              <h2 className="title">{t('install.title')}</h2>
+              <p className="mt-3 max-w-[60ch] text-ink-soft">{t('install.body')}</p>
+            </div>
+            <div><InstallApp /></div>
           </div>
         )}
       </section>
