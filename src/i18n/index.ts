@@ -7,7 +7,7 @@ import en from './locales/en/translation.json';
 
 export const LOCALE_INFO: Record<Locale, {name: string; dir: 'ltr' | 'rtl'}> = {
   en: {name: 'English', dir: 'ltr'},
-  ar: {name: 'العربية', dir: 'rtl'},
+  ar: {name: 'عربي مصري', dir: 'rtl'},
 };
 
 function applyToDocument(locale: Locale): void {

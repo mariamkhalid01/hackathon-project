@@ -33,7 +33,7 @@ Browsers only allow camera access on `localhost` or over HTTPS, so testing on a 
 | `src/services/rewards/` | Levels, rhythm, daily challenge, stamps |
 | `src/config/app.ts` | Scoring, review steps, goals, timing and detection thresholds |
 
-**Add a word:** add an entry to `words.ts`. Mark it `rare` if learners hardly need it, so that practice brings it in last. If the model can recognise it, also add it to `labelMap.ts`. The tests check that it is complete.
+**Add a word:** add an entry to `words.ts`. Write the Arabic in everyday Egyptian Arabic and put the formal word, if it differs, in `formalArabic`. Mark it `rare` if learners hardly need it, so that practice brings it in last. If the model can recognise it, also add it to `labelMap.ts`. The tests check that it is complete.
 
 **Add a language:** add it to `LOCALES` in `src/types/vocabulary.ts`. The type checker then lists what is missing.
 

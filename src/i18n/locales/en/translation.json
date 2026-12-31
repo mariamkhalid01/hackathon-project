@@ -5,7 +5,7 @@
     "skipToContent": "Skip to content",
     "loading": "Loading",
     "mainNavigation": "Main",
-    "switchLanguage": "العربية"
+    "switchLanguage": "عربي"
   },
   "nav": {
     "home": "Home",
@@ -450,5 +450,11 @@
       "name": "Every word",
       "how": "Get every word in the app right once."
     }
+  },
+  "day": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "in_one": "in {{count}} day",
+    "in_other": "in {{count}} days"
   }
 }

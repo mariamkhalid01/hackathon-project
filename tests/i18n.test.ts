@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import ar from '@/i18n/locales/ar/translation.json';
 import en from '@/i18n/locales/en/translation.json';
+import {WORDS} from '@/data/vocabulary/words';
 
 const PLURAL = /_(zero|one|two|few|many|other)$/;
 
@@ -27,6 +28,12 @@ describe('translations', () => {
       if (PLURAL.test(key)) continue;
       expect(placeholders(arMap.get(key)!), key).toEqual(placeholders(text));
     }
+  });
+
+  it('stay in everyday Egyptian Arabic', () => {
+    const formal = /(^|[^ء-ي])[وف]?(هذا|هذه|الذي|التي|ليس|ليست|لماذا|ماذا|سوف|لم|لن|الآن|أيضًا|غدًا|أم|جدًا|عندما|لديك|لدينا|نحو|إلى)(?![ء-ي])/;
+    const texts = [...arMap, ...WORDS.flatMap(({id, translations: {ar: text}}) => Object.values(text).map((value) => [id, value ?? ''] as const))];
+    for (const [key, text] of texts) expect(text, key).not.toMatch(formal);
   });
 
   it('have all six Arabic plural forms wherever English has a plural', () => {

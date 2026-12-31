@@ -57,7 +57,7 @@ function expandUmlauts(text: string): string {
 const searchIndex = new Map(
   WORDS.map((entry) => {
     const full = `${entry.article} ${entry.german}`;
-    const texts = [full, ...Object.values(entry.translations).map((t) => t.word)];
+    const texts = [full, ...Object.values(entry.translations).map((t) => t.word), entry.formalArabic ?? ''];
     return [entry.id, [...texts.map(normalizeForSearch), expandUmlauts(full)]] as const;
   }),
 );
