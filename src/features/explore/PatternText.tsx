@@ -7,6 +7,7 @@ export function PatternText({word, part}: {word: VocabularyEntry; part: 'hint' |
   const {t} = useTranslation();
   return (
     <Trans t={t} i18nKey={`patterns.${word.pattern}.${part}`} components={germanTags}
-      values={{base: word.base?.german, baseArticle: word.base?.article}} />
+      values={{base: word.base?.german, baseArticle: word.base?.article,
+        german: word.german, article: word.article, otherArticle: word.alsoAccepted?.[0]}} />
   );
 }

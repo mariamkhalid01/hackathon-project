@@ -227,7 +227,7 @@
     },
     "bothArticles": {
       "hint": "Two articles are accepted for this word.",
-      "why": "Both <de>der Laptop</de> and <de>das Laptop</de> are correct. <de>Der Laptop</de> is more common."
+      "why": "Both <de>{{article}} {{german}}</de> and <de>{{otherArticle}} {{german}}</de> are correct. The form with <de>{{article}}</de> is more common."
     },
     "humanWord": {
       "why": "Grammatical gender belongs to the word, not to the human being. <de>Der Mensch</de> and <de>die Person</de> can both refer to anyone."
@@ -254,6 +254,14 @@
     "oneSyllableException": {
       "hint": "Careful: many nouns with one syllable are masculine, but this one is not.",
       "why": "Many nouns with one syllable are masculine, but this one is not. Learn the article and the noun together, as if they were one word."
+    },
+    "loanwordException": {
+      "hint": "Careful: many borrowed words are neuter, but this one is not.",
+      "why": "Many borrowed words are neuter, but this one is not. Learn it together with its article."
+    },
+    "endingAnt": {
+      "hint": "Many nouns ending in -ant share a gender: think of <de>der Praktikant</de>.",
+      "why": "Many nouns ending in -ant are masculine, such as <de>der Praktikant</de>. Exceptions include <de>das Restaurant</de>."
     }
   },
   "settings": {
