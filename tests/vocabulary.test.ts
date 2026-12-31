@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {WORDS} from '@/data/vocabulary/words';
-import {ROOM_WORD_IDS} from '@/features/room/items';
+import {ROOM_WORD_IDS} from '@/data/room';
+import {ROOM_ITEMS} from '@/features/room/items';
 import en from '@/i18n/locales/en/translation.json';
 import {LABEL_TO_WORD_IDS, wordIdsForLabel} from '@/services/detection/labelMap';
 import {getWord, isAcceptedArticle, matchesQuery} from '@/services/vocabulary/vocabulary';
@@ -63,6 +64,7 @@ describe('label mapping', () => {
 
   it('has a word for every object in the room', () => {
     for (const id of ROOM_WORD_IDS) expect(getWord(id), id).toBeDefined();
+    expect(ROOM_ITEMS.map((item) => item.id)).toEqual(ROOM_WORD_IDS);
   });
 });
 

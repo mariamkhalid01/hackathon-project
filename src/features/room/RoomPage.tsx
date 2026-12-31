@@ -1,12 +1,12 @@
 import {useCallback, useMemo, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link} from 'react-router';
+import {ROOM_WORD_IDS} from '@/data/room';
 import {QuestionPanel} from '@/features/explore/QuestionPanel';
 import {ScoreLine} from '@/features/explore/ScoreLine';
 import {usePageTitle} from '@/hooks/usePageTitle';
 import {getWord} from '@/services/vocabulary/vocabulary';
 import {isSolved, useProgress} from '@/store/progress';
-import {ROOM_WORD_IDS} from './items';
 import {RoomScene} from './RoomScene';
 
 /** Exploration without a camera. */

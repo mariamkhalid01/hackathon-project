@@ -24,7 +24,7 @@ export function Flashcard({word, onRated}: {word: VocabularyEntry; onRated: (kne
   const rate = useCallback((knew: boolean) => {
     if (rated.current) return;
     rated.current = true;
-    recordAnswer(word.id, {correct: knew, usedHint: false, scored: false});
+    recordAnswer(word.id, {correct: knew, usedHint: false, scored: false, source: 'card'});
     onRated(knew);
   }, [word, recordAnswer, onRated]);
 

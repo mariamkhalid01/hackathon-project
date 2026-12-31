@@ -25,7 +25,7 @@ export function SettingsPage() {
   const {locale, setLocale, timedQuestions, setTimedQuestions, dailyGoal, setDailyGoal} = useSettings();
   const reset = useProgress((state) => state.reset);
   const [resetStep, setResetStep] = useState<'idle' | 'confirm' | 'done'>('idle');
-  const {scoring, question} = config;
+  const {scoring, question, rewards} = config;
 
   return (
     <div className="page pt-6 pb-20 md:pt-10">
@@ -70,6 +70,8 @@ export function SettingsPage() {
           <li>{t('settings.pointsCorrect', {count: scoring.correct})}</li>
           <li>{t('settings.pointsHint', {count: scoring.withHint})}</li>
           <li>{t('settings.pointsRun', {count: scoring.runForDouble})}</li>
+          <li>{t('settings.pointsChallenge', {points: rewards.challengePoints})}</li>
+          <li>{t('settings.pointsLevel', {points: rewards.levelStep})}</li>
         </ul>
       </Row>
 

@@ -269,7 +269,7 @@
     "dataTitle": "Your progress",
     "dataBody": "Progress is saved in this browser only. Clearing your browser data removes it.",
     "reset": "Delete my progress",
-    "resetConfirm": "Delete all points, reviews and statistics? This cannot be undone.",
+    "resetConfirm": "Delete all points, levels, stamps, reviews and statistics? This cannot be undone.",
     "resetYes": "Delete progress",
     "resetNo": "Keep it",
     "resetDone": "Your progress has been deleted.",
@@ -278,7 +278,9 @@
     "goalOption_one": "{{count}} answer",
     "goalOption_other": "{{count}} answers",
     "reviewTitle": "How reviews work",
-    "reviewBody": "A right answer moves a word one step up, and the wait until its next review grows: {{days}} days. A miss brings the word back the same day. With a hint, the wait stays the same."
+    "reviewBody": "A right answer moves a word one step up, and the wait until its next review grows: {{days}} days. A miss brings the word back the same day. With a hint, the wait stays the same.",
+    "pointsChallenge": "The daily challenge adds {{points}} points.",
+    "pointsLevel": "Level 2 starts at {{points}} points. Each further level takes {{points}} more than the one before."
   },
   "notFound": {
     "title": "There is nothing here",
@@ -353,5 +355,92 @@
     "stepDays_other": "After {{count}} days",
     "learned_one": "{{count}} word marked as learned is left out of reviews.",
     "learned_other": "{{count}} words marked as learned are left out of reviews."
+  },
+  "rewards": {
+    "level": "Level {{level}}",
+    "levelTitle": "Your level",
+    "levelBody": "Your level is a lens. It starts as a triangle, and every level adds a side until it is almost round.",
+    "toNext_one": "{{count}} point to level {{level}}",
+    "toNext_other": "{{count}} points to level {{level}}",
+    "rhythmTitle": "Your rhythm",
+    "rhythmBody": "Every day with at least one answer counts. A day off never breaks your rhythm. After two days off in a row, a new one begins. The larger the shape, the closer you came to your daily goal.",
+    "rhythmDays_one": "{{count}} day",
+    "rhythmDays_other": "{{count}} days",
+    "rhythmBest_one": "Longest so far: {{count}} day",
+    "rhythmBest_other": "Longest so far: {{count}} days",
+    "weeksLabel_one": "Practice on {{count}} day in the last {{weeks}} weeks",
+    "weeksLabel_other": "Practice on {{count}} days in the last {{weeks}} weeks",
+    "stampsTitle": "Your stamps",
+    "stampsBody": "Each one marks something you have done in German. An earned stamp stays yours.",
+    "earned": "Earned",
+    "notYet": "Not earned yet",
+    "count": "{{value}} of {{target}}",
+    "challengeTitle": "Today's challenge",
+    "challengeStart": "Take the challenge",
+    "challengeBonus": "Finish it today for {{points}} extra points.",
+    "challengeTomorrow": "Done for today. A new one is ready tomorrow.",
+    "challengeDone": "Today's challenge done: +{{points}} points",
+    "challengeDoneShort": "Today's challenge is done.",
+    "newLevel": "Level {{level}} reached",
+    "newStamp": "New stamp: {{name}}"
+  },
+  "challenge": {
+    "der": "Get {{target}} der words right",
+    "die": "Get {{target}} die words right",
+    "das": "Get {{target}} das words right",
+    "run": "Get {{target}} right in a row",
+    "newWords": "Get {{target}} new words right",
+    "noHint": "Get {{target}} right without a hint",
+    "cards": "Go through {{target}} flashcards"
+  },
+  "stamps": {
+    "trio": {
+      "name": "All three",
+      "how": "Get one der, one die and one das word right."
+    },
+    "camera1": {
+      "name": "First find",
+      "how": "Recognise an object with the camera and get its article right."
+    },
+    "rhythm3": {
+      "name": "Three days",
+      "how": "Practise on 3 days in one rhythm."
+    },
+    "run10": {
+      "name": "Ten in a row",
+      "how": "Get 10 articles right in a row."
+    },
+    "comeback": {
+      "name": "Second chance",
+      "how": "Take a word you missed twice to review step 2."
+    },
+    "room": {
+      "name": "Room in colour",
+      "how": "Colour in every object in the room."
+    },
+    "rhythm7": {
+      "name": "Seven days",
+      "how": "Practise on 7 days in one rhythm."
+    },
+    "camera10": {
+      "name": "Ten finds",
+      "how": "Get 10 different words right with the camera."
+    },
+    "challenges7": {
+      "name": "Seven challenges",
+      "how": "Finish 7 daily challenges."
+    },
+    "mastered": {
+      "name": "Here to stay",
+      "how": "Bring one word to the last review step."
+    },
+    "rhythm30": {
+      "name": "Thirty days",
+      "how": "Practise on 30 days in one rhythm."
+    },
+    "allWords": {
+      "name": "Every word",
+      "how": "Get every word in the app right once."
+    }
   }
 }

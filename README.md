@@ -16,7 +16,7 @@ Browsers only allow camera access on `localhost` or over HTTPS, so testing on a 
 | Command | Purpose |
 | --- | --- |
 | `npm run lint` | Strict type check |
-| `npm test` | Unit tests: vocabulary data, translations, detection, progress, spaced repetition |
+| `npm test` | Unit tests: vocabulary data, translations, detection, progress, spaced repetition, rewards |
 | `npm run build` | Production build in `dist/`, deployable to any static host |
 
 ## Where things are
@@ -30,6 +30,7 @@ Browsers only allow camera access on `localhost` or over HTTPS, so testing on a 
 | `src/i18n/locales/` | All interface text |
 | `src/store/` | Settings and progress, saved in `localStorage` |
 | `src/services/learning/` | Points, spaced repetition, session building, statistics |
+| `src/services/rewards/` | Levels, rhythm, daily challenge, stamps |
 | `src/config/app.ts` | Scoring, review steps, goals, timing and detection thresholds |
 
 **Add a word:** add an entry to `words.ts`; if the model can recognise it, also add it to `labelMap.ts`. The tests check that it is complete.
