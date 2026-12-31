@@ -5,7 +5,7 @@ import {GENDER_TEXT} from './genderStyles';
 import {Shape} from './Shape';
 
 /** The three articles as pressable shapes, always in the same order. */
-export function ShapeAnswers({onAnswer}: {onAnswer: (article: Article) => void}) {
+export function ShapeAnswers({onAnswer, large = false}: {onAnswer: (article: Article) => void; large?: boolean}) {
   const {t} = useTranslation();
 
   useEffect(() => {
@@ -19,10 +19,10 @@ export function ShapeAnswers({onAnswer}: {onAnswer: (article: Article) => void})
   }, [onAnswer]);
 
   return (
-    <div role="group" aria-label={t('question.choose')} dir="ltr" className="flex justify-between gap-2 sm:justify-start sm:gap-4">
+    <div role="group" aria-label={t('question.choose')} dir="ltr" className="flex justify-between gap-2 sm:justify-start sm:gap-6">
       {ARTICLES.map((article) => (
         <button key={article} type="button" onClick={() => onAnswer(article)}
-          className={`relative grid aspect-square w-[30%] max-w-38 place-items-center rounded-control transition-transform duration-150 hover:scale-105 active:scale-95 sm:w-34 ${GENDER_TEXT[article]}`}>
+          className={`relative grid aspect-square w-[30%] place-items-center rounded-control transition-transform duration-150 hover:scale-105 active:scale-95 ${large ? 'max-w-48 sm:w-48' : 'max-w-38 sm:w-34'} ${GENDER_TEXT[article]}`}>
           <Shape name={article} className="absolute inset-0 size-full" />
           <span lang="de" className="relative font-display text-2xl font-[800] text-white sm:text-3xl">
             {article.toUpperCase()}

@@ -4,6 +4,9 @@ import {CameraPage} from '@/features/explore/CameraPage';
 import {ExplorePage} from '@/features/explore/ExplorePage';
 import {RoomPage} from '@/features/room/RoomPage';
 import {HomePage} from '@/features/home/HomePage';
+import {PracticePage} from '@/features/practice/PracticePage';
+import {SessionPage} from '@/features/practice/SessionPage';
+import {ProgressPage} from '@/features/progress/ProgressPage';
 import {SettingsPage} from '@/features/settings/SettingsPage';
 import {VocabularyPage} from '@/features/vocabulary/VocabularyPage';
 import {AppShell} from './AppShell';
@@ -22,6 +25,11 @@ export function App() {
               <Route path="explore" element={<ExplorePage />} />
               <Route path="explore/camera" element={<CameraPage />} />
               <Route path="explore/room" element={<RoomPage />} />
+              <Route path="practice" element={<PracticePage />} />
+              <Route path="practice/review" element={<SessionPage key="review" kind="review" />} />
+              <Route path="practice/articles" element={<SessionPage key="articles" kind="articles" />} />
+              <Route path="practice/cards" element={<SessionPage key="cards" kind="cards" />} />
+              <Route path="progress" element={<ProgressPage />} />
               <Route path="words" element={<VocabularyPage />} />
               <Route path="words/:wordId" element={<VocabularyPage />} />
               <Route path="settings" element={<SettingsPage />} />

@@ -16,7 +16,7 @@ Browsers only allow camera access on `localhost` or over HTTPS, so testing on a 
 | Command | Purpose |
 | --- | --- |
 | `npm run lint` | Strict type check |
-| `npm test` | Unit tests: vocabulary data, translations, detection, progress |
+| `npm test` | Unit tests: vocabulary data, translations, detection, progress, spaced repetition |
 | `npm run build` | Production build in `dist/`, deployable to any static host |
 
 ## Where things are
@@ -26,10 +26,11 @@ Browsers only allow camera access on `localhost` or over HTTPS, so testing on a 
 | `src/data/vocabulary/words.ts` | The curated word list. Only `services/vocabulary` reads it |
 | `src/services/detection/labelMap.ts` | Links model labels to vocabulary ids |
 | `src/services/detection/tracker.ts` | Decides when a detection is stable enough to ask about |
-| `src/features/` | Home, explore (camera), room, vocabulary, settings |
+| `src/features/` | Home, explore (camera), room, practice, vocabulary, progress, settings |
 | `src/i18n/locales/` | All interface text |
 | `src/store/` | Settings and progress, saved in `localStorage` |
-| `src/config/app.ts` | Scoring, timing and detection thresholds |
+| `src/services/learning/` | Points, spaced repetition, session building, statistics |
+| `src/config/app.ts` | Scoring, review steps, goals, timing and detection thresholds |
 
 **Add a word:** add an entry to `words.ts`; if the model can recognise it, also add it to `labelMap.ts`. The tests check that it is complete.
 

@@ -1,5 +1,6 @@
 import {Check, RotateCcw, X} from 'lucide-react';
 import {useEffect, useRef, type ReactNode} from 'react';
+import {Link} from 'react-router';
 import {Trans, useTranslation} from 'react-i18next';
 import {FitWord} from '@/components/FitWord';
 import {German, germanTags} from '@/components/German';
@@ -7,7 +8,11 @@ import {GENDER_BG} from '@/components/genderStyles';
 import {ListenButton} from '@/components/ListenButton';
 import {Shape} from '@/components/Shape';
 import {PatternText} from '@/features/explore/PatternText';
-import {hasMet, useProgress, type WordMark} from '@/store/progress';
+import {useRelativeDay} from '@/hooks/useRelativeDay';
+import {today} from '@/lib/day';
+import {LAST_STEP} from '@/services/learning/schedule';
+import {relatedWords} from '@/services/vocabulary/vocabulary';
+import {hasMet, isDue, useProgress, type WordMark} from '@/store/progress';
 import type {Locale, VocabularyEntry} from '@/types/vocabulary';
 
 function Section({title, children}: {title: ReactNode; children: ReactNode}) {
@@ -24,12 +29,18 @@ const MARKS = [
   {mark: 'review', key: 'words.markReview', icon: RotateCcw},
 ] as const satisfies readonly {mark: WordMark; key: string; icon: unknown}[];
 
-export function WordSheet({word, onClose}: {word: VocabularyEntry; onClose: () => void}) {
+export function WordSheet({word, search, onClose}: {word: VocabularyEntry; search: string; onClose: () => void}) {
   const {t, i18n} = useTranslation();
   const locale = i18n.language as Locale;
   const progress = useProgress((state) => state.words[word.id]);
   const setMark = useProgress((state) => state.setMark);
   const dialog = useRef<HTMLDialogElement>(null);
+  const relativeDay = useRelativeDay();
+  const related = relatedWords(word);
+  const reviewText = progress?.mark === 'learned' ? t('words.setAside')
+    : isDue(progress, today()) ? t('words.dueNow')
+    : progress?.dueOn ? t('words.nextReview', {when: relativeDay(progress.dueOn)})
+    : null;
   const full = `${word.article} ${word.german}`;
   const text = word.translations[locale];
 
@@ -81,9 +92,24 @@ export function WordSheet({word, onClose}: {word: VocabularyEntry; onClose: () =
         </Section>
         <Section title={<Trans t={t} i18nKey="words.why" components={germanTags} values={{article: word.article}} />}>
           <p><PatternText word={word} part="why" /></p>
+          {related.length > 0 && (
+            <p className="mt-1">
+              {t('words.samePattern')}:{' '}
+              {related.map((other, index) => (
+                <span key={other.id}>
+                  {index > 0 && (locale === 'ar' ? '، ' : ', ')}
+                  <Link to={`/words/${other.id}${search}`} preventScrollReset className="font-semibold underline underline-offset-4">
+                    <German>{other.article} {other.german}</German>
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
         </Section>
         <Section title={t('words.yourWord')}>
           <p>{hasMet(progress) ? t('words.history', {correct: progress!.correct, wrong: progress!.wrong}) : t('words.historyEmpty')}</p>
+          {reviewText && <p>{reviewText}</p>}
+          {hasMet(progress) && progress!.mark !== 'learned' && <p>{t('words.step', {step: progress!.step, count: LAST_STEP})}</p>}
           <div className="mt-2 flex flex-wrap gap-3">
             {MARKS.map(({mark, key, icon: Icon}) => {
               const active = progress?.mark === mark;

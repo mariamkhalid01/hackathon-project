@@ -1,5 +1,5 @@
 import {WORDS} from '@/data/vocabulary/words';
-import type {Article, VocabularyEntry} from '@/types/vocabulary';
+import type {Article, GenderPattern, VocabularyEntry} from '@/types/vocabulary';
 
 /** The only module that reads the raw dataset, so it can later be swapped for a database. */
 
@@ -17,6 +17,19 @@ export function getWord(id: string | undefined): VocabularyEntry | undefined {
 
 export function wordsById(ids: readonly string[]): VocabularyEntry[] {
   return ids.map((id) => byId.get(id)).filter((entry) => entry !== undefined);
+}
+
+/** These say that there is no rule, so other words with them teach nothing. */
+const NO_SHARED_RULE: readonly GenderPattern[] = ['endingEl', 'oneSyllableException', 'humanWord', 'cutlery'];
+
+/** Up to three other words whose gender has the same explanation. */
+export function relatedWords(entry: VocabularyEntry): VocabularyEntry[] {
+  if (NO_SHARED_RULE.includes(entry.pattern)) return [];
+  if (entry.pattern === 'compound') {
+    // Only compounds with the same final part say anything about this one.
+    return sorted.filter((other) => other.id !== entry.id && other.base?.german === entry.base?.german).slice(0, 3);
+  }
+  return sorted.filter((other) => other.id !== entry.id && other.pattern === entry.pattern).slice(0, 3);
 }
 
 export function isAcceptedArticle(entry: VocabularyEntry, article: Article): boolean {

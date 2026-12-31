@@ -6,6 +6,9 @@ import {GENDER_BG, GENDER_TEXT} from '@/components/genderStyles';
 import {Shape} from '@/components/Shape';
 import {RoomScene} from '@/features/room/RoomScene';
 import {usePageTitle} from '@/hooks/usePageTitle';
+import {GoalLine} from '@/components/GoalLine';
+import {today} from '@/lib/day';
+import {dueWords} from '@/services/learning/stats';
 import {allWords} from '@/services/vocabulary/vocabulary';
 import {isSolved, useProgress} from '@/store/progress';
 import {ARTICLES} from '@/types/vocabulary';
@@ -42,7 +45,7 @@ export function HomePage() {
     () => new Set(allWords().filter((word) => isSolved(words[word.id])).map((word) => word.id)),
     [words],
   );
-  const review = allWords().filter((word) => words[word.id]?.mark === 'review');
+  const review = dueWords(allWords(), words, today());
 
   return (
     <>
@@ -53,7 +56,9 @@ export function HomePage() {
             <p className="text-lg md:text-xl">{t('home.lede')}</p>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
               <Link to="/explore" className="btn btn-ink">{t('home.start')}</Link>
-              <Link to="/words" className="text-link">{t('home.browse')}</Link>
+              {review.length > 0
+                ? <Link to="/practice/review" className="text-link">{t('home.reviewCount', {count: review.length})}</Link>
+                : <Link to="/words" className="text-link">{t('home.browse')}</Link>}
             </div>
           </div>
         </div>
@@ -62,9 +67,12 @@ export function HomePage() {
       </section>
 
       <section aria-labelledby="progress-title" className="bg-paper">
-        <div className="page py-14 md:py-20">
-          <h2 id="progress-title" className="title">{t('home.progressTitle')}</h2>
-          {solvedIds.size === 0 && <p className="mt-3 text-ink-soft">{t('home.progressEmpty')}</p>}
+        <div className="page grid gap-x-16 gap-y-8 py-14 md:grid-cols-[1.9fr_1fr] md:items-end md:py-20">
+          <div>
+            <h2 id="progress-title" className="title">{t('home.progressTitle')}</h2>
+            {solvedIds.size === 0 && <p className="mt-3 text-ink-soft">{t('home.progressEmpty')}</p>}
+          </div>
+          <GoalLine />
         </div>
         <ul className="grid md:grid-cols-3">
           {ARTICLES.map((article) => {
@@ -102,7 +110,7 @@ export function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link to="/words?show=review" className="text-link mt-4">{t('home.reviewAll')}</Link>
+            <Link to="/practice/review" className="btn btn-ink mt-6">{t('home.reviewAll')}</Link>
           </div>
         )}
       </section>

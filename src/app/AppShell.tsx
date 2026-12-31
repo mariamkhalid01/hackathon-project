@@ -1,4 +1,4 @@
-import {BookOpen, House, ScanSearch, SlidersHorizontal} from 'lucide-react';
+import {BookOpen, ChartNoAxesColumn, Dumbbell, House, ScanSearch, SlidersHorizontal} from 'lucide-react';
 import {useEffect, useRef} from 'react';
 import {useTranslation} from 'react-i18next';
 import {NavLink, Outlet, useLocation} from 'react-router';
@@ -8,8 +8,9 @@ import {useSettings} from '@/store/settings';
 const NAV = [
   {to: '/', key: 'nav.home', icon: House},
   {to: '/explore', key: 'nav.explore', icon: ScanSearch},
+  {to: '/practice', key: 'nav.practice', icon: Dumbbell},
   {to: '/words', key: 'nav.words', icon: BookOpen},
-  {to: '/settings', key: 'nav.settings', icon: SlidersHorizontal},
+  {to: '/progress', key: 'nav.progress', icon: ChartNoAxesColumn},
 ] as const;
 
 /** The page owns the colour of the whole window, header included. */
@@ -44,7 +45,7 @@ export function AppShell() {
         className="btn btn-ink fixed start-3 top-3 z-50 -translate-y-24 focus:translate-y-0">
         {t('app.skipToContent')}
       </a>
-      <header className="page flex h-16 shrink-0 items-center justify-between gap-6 md:h-20">
+      <header className="page flex h-16 shrink-0 items-center justify-between gap-2 lg:h-20">
         <NavLink to="/" className="flex min-h-11 items-center gap-2.5" aria-label={t('app.name')}>
           <span className="flex items-center gap-1" aria-hidden="true">
             <Shape name="der" className="size-3.5" />
@@ -55,10 +56,13 @@ export function AppShell() {
             {t('app.name')}
           </span>
         </NavLink>
-        <div className="flex items-center gap-8">
-          <nav aria-label={t('app.mainNavigation')} className="hidden md:block">
+        <div className="flex items-center gap-1 sm:gap-3 lg:gap-8">
+          <NavLink to="/settings" aria-label={t('nav.settings')} className="grid size-11 place-items-center lg:hidden">
+            <SlidersHorizontal className="size-6" aria-hidden="true" />
+          </NavLink>
+          <nav aria-label={t('app.mainNavigation')} className="hidden lg:block">
             <ul className="flex gap-7">
-              {NAV.map(({to, key}) => (
+              {[...NAV, {to: '/settings', key: 'nav.settings'} as const].map(({to, key}) => (
                 <li key={to}>
                   <NavLink to={to} end={to === '/'} className={({isActive}) =>
                     `flex min-h-11 items-center font-semibold decoration-[3px] underline-offset-8 hover:underline ${isActive ? 'underline' : ''}`}>
@@ -69,7 +73,7 @@ export function AppShell() {
             </ul>
           </nav>
           <button type="button" lang={otherLocale} onClick={() => setLocale(otherLocale)}
-            className="btn btn-line min-h-11 px-4 py-1">
+            className="btn btn-line min-h-11 px-3 py-1 sm:px-4">
             {t('app.switchLanguage')}
           </button>
         </div>
@@ -80,12 +84,12 @@ export function AppShell() {
       </main>
 
       <nav aria-label={t('app.mainNavigation')}
-        className="sticky bottom-0 z-20 border-t-2 border-ink bg-white pb-[env(safe-area-inset-bottom)] text-ink md:hidden">
-        <ul className="grid grid-cols-4">
+        className="sticky bottom-0 z-20 border-t-2 border-ink bg-white pb-[env(safe-area-inset-bottom)] text-ink lg:hidden">
+        <ul className="grid grid-cols-5">
           {NAV.map(({to, key, icon: Icon}) => (
             <li key={to}>
               <NavLink to={to} end={to === '/'} className={({isActive}) =>
-                `flex h-16 flex-col items-center justify-center gap-1 text-sm font-semibold -outline-offset-4 ${isActive ? 'bg-ink text-white' : ''}`}>
+                `flex h-16 flex-col items-center justify-center gap-1 text-[0.8125rem] font-semibold -outline-offset-4 ${isActive ? 'bg-ink text-white' : ''}`}>
                 <Icon className="size-5" aria-hidden="true" />
                 {t(key)}
               </NavLink>

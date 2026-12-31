@@ -37,6 +37,42 @@
 - COCO-SSD knows 80 objects; 51 of them have a word here. Others are reported as not in the list.
 - The first camera use downloads about 18 MB from Google's model storage.
 
-## Next: phase 2
+## Phase 2: learning system
 
-Flashcards, article quizzes, a simple spaced-repetition schedule and daily goals. Answers, misses and timestamps are already saved for this.
+### What changed
+
+- **Practice:** a review of due words, an article quiz of ten words, and flashcards that ask for the German word and its article. Missed words come round once more at the end of the session.
+- **Spaced repetition:** five steps, reviewed after 1, 3, 7, 14 and 30 days (`src/services/learning/schedule.ts`). A right answer on or after the due day moves a word one step up. A miss makes it due the same day. With a hint the wait stays the same. Room and camera answers feed the same schedule.
+- **Progress:** answers per day against a daily goal, accuracy per article, the most common mix-up, and how many words are on each step.
+- **Daily goal:** 5, 10 or 20 answers, set in Settings.
+- **Explanations:** the generic "no pattern" text is gone. Words now name a real tendency with its exceptions, or say clearly that they are an exception. A word links to others with the same pattern.
+- **Navigation:** Practice and Progress are in the menu. On phones and tablets Settings moved to the top bar.
+
+### Decisions
+
+- **Early answers do not advance a word.** Otherwise a word could reach 30 days in one afternoon.
+- **Flashcards earn no points and do not count towards accuracy,** because learners rate themselves. They do count for reviews and the daily goal. Repeats of an answer just shown earn no points either.
+- **"To review" now means due today.** The learner can still mark a word to bring it forward, or as learned to leave it out.
+- **Progress from phase 1 is kept.** Old answers get a schedule from their date and result (`sanitizeProgress`). Days before the upgrade cannot be reconstructed, so the chart starts empty.
+- **No streaks or levels yet.** They belong to phase 3.
+
+### What was tested
+
+- `npm run lint`, `npm test` (123 tests) and `npm run build`.
+- In Chromium, both languages: a quiz with misses and repeats, a review started from phase 1 data, flashcards by keyboard, language switch during a card, timeout, goal, chart, reset. Layout from 360 to 1440 px.
+- The phase 1 room, word and camera checks again.
+
+### Not tested
+
+- The phase 1 list above still applies: real phones, Safari, Firefox, pronunciation and screen readers.
+- The new Arabic texts and the new grammar notes have not been reviewed by a second person.
+- Reviews over real weeks. The schedule was tested with simulated dates.
+
+### Known limits
+
+- Progress is stored in one browser and does not move between devices.
+- With 64 words, a keen learner will have met every word within a week or so.
+
+## Next: phase 3
+
+Levels, streaks, achievements and daily challenges, built on the days and answers saved here.
