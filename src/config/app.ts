@@ -8,6 +8,17 @@ export const config = {
     /** Correct answers in a row before points are doubled. */
     runForDouble: 3,
   },
+  review: {
+    /** Days to wait after reaching each step. */
+    stepDays: [1, 3, 7, 14, 30],
+  },
+  practice: {
+    sessionLength: 10,
+    maxReview: 20,
+    /** Choices for the daily goal, in answers per day. */
+    dailyGoals: [5, 10, 20],
+    defaultDailyGoal: 10,
+  },
   detection: {
     /** Pause between two detection passes. Lower is snappier, higher saves battery. */
     intervalMs: 220,

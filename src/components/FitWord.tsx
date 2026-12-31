@@ -60,8 +60,8 @@ export function FitWord({children, size, className}: FitWordProps) {
   }, [children, size]);
 
   return (
-    <span ref={outer} lang="de" dir="ltr" className={`block w-full overflow-x-clip leading-[1.12] ${className ?? ''}`}>
-      <span ref={inner} className="inline-block font-display font-[800] whitespace-nowrap">
+    <span ref={outer} className={`block w-full overflow-x-clip text-start leading-[1.12] ${className ?? ''}`}>
+      <span ref={inner} lang="de" dir="ltr" className="inline-block font-display font-[800] whitespace-nowrap">
         {children}
       </span>
     </span>

@@ -22,7 +22,7 @@ function Row({title, children, body}: {title: string; body?: string; children?: 
 export function SettingsPage() {
   const {t} = useTranslation();
   usePageTitle(t('settings.title'));
-  const {locale, setLocale, timedQuestions, setTimedQuestions} = useSettings();
+  const {locale, setLocale, timedQuestions, setTimedQuestions, dailyGoal, setDailyGoal} = useSettings();
   const reset = useProgress((state) => state.reset);
   const [resetStep, setResetStep] = useState<'idle' | 'confirm' | 'done'>('idle');
   const {scoring, question} = config;
@@ -50,6 +50,20 @@ export function SettingsPage() {
           <span className={`size-8 rounded-[0.3rem] ${timedQuestions ? 'bg-sun' : 'bg-ink'}`} />
         </button>
       </Row>
+
+      <Row title={t('settings.goal')} body={t('settings.goalBody')}>
+        <fieldset className="flex flex-wrap gap-3">
+          <legend className="sr-only">{t('settings.goal')}</legend>
+          {config.practice.dailyGoals.map((value) => (
+            <label key={value} className="btn btn-line has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink">
+              <input type="radio" name="goal" value={value} checked={dailyGoal === value} onChange={() => setDailyGoal(value)} className="sr-only" />
+              {t('settings.goalOption', {count: value})}
+            </label>
+          ))}
+        </fieldset>
+      </Row>
+
+      <Row title={t('settings.reviewTitle')} body={t('settings.reviewBody', {days: config.review.stepDays.join(', ')})} />
 
       <Row title={t('settings.pointsTitle')}>
         <ul className="grid gap-1.5">

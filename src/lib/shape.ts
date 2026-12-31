@@ -38,13 +38,13 @@ const open = normalize(polygon(IRIS_BLADES, 34));
 
 export const OUTLINES: Readonly<Record<ShapeName, readonly number[]>> = {der, die, das, open};
 
+export function outlinePoints(outline: readonly number[], x: number, y: number, radius: number): [number, number][] {
+  return outline.map((r, i) => [
+    x + Math.cos(ANGLES[i]!) * r * radius,
+    y + Math.sin(ANGLES[i]!) * r * radius,
+  ]);
+}
+
 export function outlinePath(outline: readonly number[], x: number, y: number, radius: number): string {
-  let path = '';
-  for (let i = 0; i < outline.length; i++) {
-    const r = outline[i]! * radius;
-    const px = x + Math.cos(ANGLES[i]!) * r;
-    const py = y + Math.sin(ANGLES[i]!) * r;
-    path += `${i === 0 ? 'M' : 'L'}${px.toFixed(1)} ${py.toFixed(1)}`;
-  }
-  return `${path}Z`;
+  return `M${outlinePoints(outline, x, y, radius).map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join('L')}Z`;
 }

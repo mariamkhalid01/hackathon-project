@@ -11,12 +11,26 @@
     "home": "Home",
     "explore": "Explore",
     "words": "Words",
-    "settings": "Settings"
+    "settings": "Settings",
+    "practice": "Practice",
+    "progress": "Progress"
   },
   "article": {
-    "der": { "gender": "masculine", "shape": "square", "rule": "Masculine words are square and blue." },
-    "die": { "gender": "feminine", "shape": "circle", "rule": "Feminine words are round and red." },
-    "das": { "gender": "neuter", "shape": "triangle", "rule": "Neuter words are triangular and green." }
+    "der": {
+      "gender": "masculine",
+      "shape": "square",
+      "rule": "Masculine words are square and blue."
+    },
+    "die": {
+      "gender": "feminine",
+      "shape": "circle",
+      "rule": "Feminine words are round and red."
+    },
+    "das": {
+      "gender": "neuter",
+      "shape": "triangle",
+      "rule": "Neuter words are triangular and green."
+    }
   },
   "home": {
     "lede": "Every German noun is der, die or das. Move the lens around the room to see which.",
@@ -27,9 +41,11 @@
     "progressEmpty": "Answer a word correctly and it counts here.",
     "known_one": "{{known}} of {{count}} word answered correctly",
     "known_other": "{{known}} of {{count}} words answered correctly",
-    "reviewTitle": "Worth another look",
-    "reviewBody": "You missed these or marked them for review.",
-    "reviewAll": "See all words to review"
+    "reviewTitle": "Due today",
+    "reviewBody": "A short review now helps these words stick.",
+    "reviewCount_one": "Review {{count}} word",
+    "reviewCount_other": "Review {{count}} words",
+    "reviewAll": "Review now"
   },
   "explore": {
     "title": "Explore",
@@ -121,9 +137,10 @@
     "pointsEarned_one": "+{{count}} point",
     "pointsEarned_other": "+{{count}} points",
     "doubled": "Doubled, because you had {{count}} or more in a row.",
-    "addedToReview": "Added to your words to review.",
+    "addedToReview": "It comes back for review today.",
     "next": "Keep exploring",
-    "openWord": "Open in Words"
+    "openWord": "Open in Words",
+    "repeat": "No points for a repeat, but it counts for your reviews."
   },
   "words": {
     "title": "Words",
@@ -141,7 +158,7 @@
     "count_other": "{{count}} words",
     "emptySearch": "No word matches “{{query}}”.",
     "emptyMet": "Words you answer in Explore show up here.",
-    "emptyReview": "Nothing to review right now. Words you miss are added here.",
+    "emptyReview": "Nothing is due today. Words come back here when it is time to review them.",
     "emptyLearned": "Open a word and mark it as learned to collect it here.",
     "emptyFiltered": "No words match these filters.",
     "resetFilters": "Show all words",
@@ -156,7 +173,12 @@
     "historyEmpty": "Not answered yet.",
     "listen": "Listen",
     "listenTo": "Listen to {{text}}",
-    "notFound": "This word is not in the list."
+    "notFound": "This word is not in the list.",
+    "samePattern": "Same pattern",
+    "step": "Step {{step}} of {{count}}",
+    "nextReview": "Next review: {{when}}",
+    "dueNow": "Due for review now",
+    "setAside": "Learned, so it is left out of reviews."
   },
   "patterns": {
     "endingE": {
@@ -210,8 +232,28 @@
     "humanWord": {
       "why": "Grammatical gender belongs to the word, not to the human being. <de>Der Mensch</de> and <de>die Person</de> can both refer to anyone."
     },
-    "none": {
-      "why": "No reliable pattern points to the gender here. Learn the article and the noun together, as if they were one word."
+    "endingEl": {
+      "why": "The ending -el does not help: <de>der Vogel</de>, <de>die Schüssel</de> and <de>das Kabel</de> all have it. Learn the article together with the noun."
+    },
+    "endingIch": {
+      "hint": "The few nouns ending in -ich mostly share a gender: think of <de>der Kranich</de>.",
+      "why": "Nouns ending in -ich are usually masculine, such as <de>der Kranich</de>. There are only a few of them."
+    },
+    "endingEn": {
+      "hint": "Many nouns ending in -en behave like <de>der Garten</de>.",
+      "why": "Many nouns ending in -en are masculine, such as <de>der Garten</de>. There are clear exceptions: <de>das Kissen</de>, and verbs used as nouns, such as <de>das Essen</de>."
+    },
+    "endingA": {
+      "hint": "Many borrowed nouns ending in -a behave like <de>die Kamera</de>.",
+      "why": "Many borrowed nouns ending in -a are feminine, such as <de>die Kamera</de>. Exceptions include <de>das Sofa</de> and <de>das Thema</de>."
+    },
+    "oneSyllable": {
+      "hint": "One gender is more common than the others among nouns with a single syllable: think of <de>der Baum</de> and <de>der Schrank</de>.",
+      "why": "Among nouns with one syllable, masculine is the most common gender. It is only a weak tendency: <de>das Buch</de> and <de>die Tür</de> are not masculine."
+    },
+    "oneSyllableException": {
+      "hint": "Careful: many nouns with one syllable are masculine, but this one is not.",
+      "why": "Many nouns with one syllable are masculine, but this one is not. Learn the article and the noun together, as if they were one word."
     }
   },
   "settings": {
@@ -227,10 +269,16 @@
     "dataTitle": "Your progress",
     "dataBody": "Progress is saved in this browser only. Clearing your browser data removes it.",
     "reset": "Delete my progress",
-    "resetConfirm": "Delete all points, words to review and learned words? This cannot be undone.",
+    "resetConfirm": "Delete all points, reviews and statistics? This cannot be undone.",
     "resetYes": "Delete progress",
     "resetNo": "Keep it",
-    "resetDone": "Your progress has been deleted."
+    "resetDone": "Your progress has been deleted.",
+    "goal": "Daily goal",
+    "goalBody": "How many answers you want to give each day. Flashcards count too.",
+    "goalOption_one": "{{count}} answer",
+    "goalOption_other": "{{count}} answers",
+    "reviewTitle": "How reviews work",
+    "reviewBody": "A right answer moves a word one step up, and the wait until its next review grows: {{days}} days. A miss brings the word back the same day. With a hint, the wait stays the same."
   },
   "notFound": {
     "title": "There is nothing here",
@@ -241,5 +289,69 @@
     "title": "Something broke",
     "body": "Reload the page to continue. Your progress is saved.",
     "reload": "Reload"
+  },
+  "goal": {
+    "title": "Daily goal",
+    "met": "Daily goal reached: {{done}} answers today",
+    "progress_one": "{{done}} of {{count}} answer today",
+    "progress_other": "{{done}} of {{count}} answers today"
+  },
+  "practice": {
+    "title": "Practice",
+    "due_one": "{{count}} word is ready for review",
+    "due_other": "{{count}} words are ready for review",
+    "dueBody": "Recalling a word just as it starts to fade is what makes it stay.",
+    "startReview": "Start the review",
+    "nothingDue": "Nothing to review today",
+    "nextReview_one": "{{when}}: {{count}} word to review.",
+    "nextReview_other": "{{when}}: {{count}} words to review.",
+    "noWords": "Learn a few words first. They come back here when it is time to review them.",
+    "articlesTitle": "Article quiz",
+    "articlesBody": "Ten words: der, die or das? Words that are due or new come first.",
+    "startArticles": "Start the quiz",
+    "cardsTitle": "Flashcards",
+    "cardsBody": "See the meaning, recall the German word with its article, then check yourself.",
+    "startCards": "Start the cards",
+    "position": "{{current}} of {{count}}",
+    "repeats": "Once more",
+    "quit": "End session",
+    "next": "Next word",
+    "recall": "How do you say this in German, with its article?",
+    "reveal": "Show the answer",
+    "revealKey": "The space bar works too.",
+    "knew": "I knew it",
+    "notYet": "Not yet",
+    "judge": "Did you know the word and its article?",
+    "doneTitle": "{{correct}} of {{count}} right first time",
+    "doneAll": "All {{count}} right first time",
+    "doneBody": "Words you knew come back after a longer wait. Words you missed come back soon.",
+    "missed": "Missed this time",
+    "again": "Practise these again",
+    "finish": "Back to Practice",
+    "emptyTitle": "Nothing to review today",
+    "emptyBody": "You can still practise with the quiz or the flashcards.",
+    "result": "See the result"
+  },
+  "progress": {
+    "title": "Progress",
+    "empty": "Nothing here yet. Answer your first question and your progress appears here.",
+    "emptyAction": "Start practising",
+    "daysTitle": "Answers per day",
+    "daysLabel": "Answers on each of the last {{count}} days",
+    "goalLine": "Goal: {{count}}",
+    "answers_one": "{{count}} answer",
+    "answers_other": "{{count}} answers",
+    "articlesTitle": "How well you know each article",
+    "articlesBody": "Every quiz, room and camera question counts. Flashcards do not, because you rate those yourself.",
+    "accuracy": "{{percent}} right, {{correct}} of {{count}}",
+    "noAnswers": "No answers yet",
+    "mixup": "You most often choose <de>{{chosen}}</de> when the right article is <de>{{correct}}</de>.",
+    "stepsTitle": "How well your words stick",
+    "stepsBody": "Each review you get right moves a word one step down this list. The label says how long the word waits until its next review.",
+    "step0": "Just missed",
+    "stepDays_one": "After {{count}} day",
+    "stepDays_other": "After {{count}} days",
+    "learned_one": "{{count}} word marked as learned is left out of reviews.",
+    "learned_other": "{{count}} words marked as learned are left out of reviews."
   }
 }

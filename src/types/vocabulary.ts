@@ -23,7 +23,12 @@ export type GenderPattern =
   | 'loanword'
   | 'bothArticles'
   | 'humanWord'
-  | 'none';
+  | 'endingEl'
+  | 'endingIch'
+  | 'endingEn'
+  | 'endingA'
+  | 'oneSyllable'
+  | 'oneSyllableException';
 
 export interface LocalizedWord {
   /** The word itself. */

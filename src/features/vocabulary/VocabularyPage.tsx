@@ -7,7 +7,8 @@ import {GENDER_TEXT} from '@/components/genderStyles';
 import {Shape} from '@/components/Shape';
 import {usePageTitle} from '@/hooks/usePageTitle';
 import {allWords, getWord, matchesQuery} from '@/services/vocabulary/vocabulary';
-import {hasMet, useProgress, type WordMark, type WordProgress} from '@/store/progress';
+import {today} from '@/lib/day';
+import {hasMet, isDue, useProgress, type WordMark, type WordProgress} from '@/store/progress';
 import {ARTICLES, type Article, type Locale} from '@/types/vocabulary';
 import {WordSheet} from './WordSheet';
 
@@ -24,7 +25,7 @@ const EMPTY_KEY: Record<Status, string> = {
 function hasStatus(progress: WordProgress | undefined, status: Status): boolean {
   if (status === 'all') return true;
   if (status === 'met') return hasMet(progress);
-  return progress?.mark === status;
+  return status === 'review' ? isDue(progress, today()) : progress?.mark === status;
 }
 
 function MarkIcon({mark}: {mark: WordMark}) {
@@ -137,7 +138,7 @@ export function VocabularyPage() {
                 </h2>
                 <ul className={articleFilter ? 'gap-x-12 md:columns-3' : ''}>
                   {words.map((word) => {
-                    const mark = progress[word.id]?.mark;
+                    const mark = isDue(progress[word.id], today()) ? 'review' : progress[word.id]?.mark;
                     return (
                       <li key={word.id} className="break-inside-avoid border-b border-line">
                         <Link to={`/words/${word.id}${search}`} preventScrollReset
@@ -161,7 +162,7 @@ export function VocabularyPage() {
       )}
 
       {wordId && !openWord && <p role="alert" className="mt-8 text-lg">{t('words.notFound')}</p>}
-      {openWord && <WordSheet key={openWord.id} word={openWord} onClose={() => navigate(`/words${search}`, {preventScrollReset: true})} />}
+      {openWord && <WordSheet key={openWord.id} word={openWord} search={search} onClose={() => navigate(`/words${search}`, {preventScrollReset: true})} />}
     </div>
   );
 }
