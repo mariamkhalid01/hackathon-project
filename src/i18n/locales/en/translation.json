@@ -456,5 +456,26 @@
     "tomorrow": "tomorrow",
     "in_one": "in {{count}} day",
     "in_other": "in {{count}} days"
+  },
+  "install": {
+    "title": "Install the app",
+    "body": "It gets its own icon, opens full screen and works without internet.",
+    "button": "Install",
+    "installed": "Installed. You can open it from your home screen or your list of apps.",
+    "ios": "Tap the share button in Safari, then “Add to Home Screen”.",
+    "iosProgress": "The installed app keeps its own progress. What you have learned here does not move over.",
+    "menu": "Open your browser’s menu and choose “Install” or “Add to Home screen”. Some browsers do not offer this."
+  },
+  "offline": {
+    "title": "Without internet",
+    "body": "Once the app has loaded, words, practice and the room also work offline. The camera needs one extra download of about 18 MB.",
+    "download": "Download the camera",
+    "loading": "Downloading",
+    "saved": "The camera works offline too.",
+    "failed": "The download did not finish. Check your connection and try again."
+  },
+  "update": {
+    "ready": "A new version is ready.",
+    "button": "Update now"
   }
 }

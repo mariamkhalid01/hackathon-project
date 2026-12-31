@@ -30,6 +30,7 @@ Browsers only allow camera access on `localhost` or over HTTPS, so testing on a 
 | `src/i18n/locales/` | All interface text |
 | `src/store/` | Settings and progress, saved in `localStorage` |
 | `src/services/learning/` | Points, spaced repetition, session building, statistics |
+| `src/services/pwa/` | Installing, offline camera model, new versions |
 | `src/services/rewards/` | Levels, rhythm, daily challenge, stamps |
 | `src/config/app.ts` | Scoring, review steps, goals, timing and detection thresholds |
 

@@ -1,8 +1,11 @@
 import {useState, type ReactNode} from 'react';
 import {useTranslation} from 'react-i18next';
 import {config} from '@/config/app';
+import {InstallApp} from '@/features/install/InstallApp';
+import {OfflineCamera} from '@/features/install/OfflineCamera';
 import {usePageTitle} from '@/hooks/usePageTitle';
 import {LOCALE_INFO} from '@/i18n';
+import {canSaveModel} from '@/services/pwa/cameraModel';
 import {useProgress} from '@/store/progress';
 import {useSettings} from '@/store/settings';
 import {LOCALES} from '@/types/vocabulary';
@@ -62,6 +65,10 @@ export function SettingsPage() {
           ))}
         </fieldset>
       </Row>
+
+      <Row title={t('install.title')} body={t('install.body')}><InstallApp /></Row>
+
+      {canSaveModel() && <Row title={t('offline.title')} body={t('offline.body')}><OfflineCamera /></Row>}
 
       <Row title={t('settings.reviewTitle')} body={t('settings.reviewBody', {days: config.review.stepDays.join(', ')})} />
 

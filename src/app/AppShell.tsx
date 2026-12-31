@@ -3,6 +3,7 @@ import {useEffect, useRef} from 'react';
 import {useTranslation} from 'react-i18next';
 import {NavLink, Outlet, useLocation} from 'react-router';
 import {Shape} from '@/components/Shape';
+import {UpdateBar} from '@/features/install/UpdateBar';
 import {useSettings} from '@/store/settings';
 
 const NAV = [
@@ -24,10 +25,17 @@ export function AppShell() {
   const {t} = useTranslation();
   const {pathname} = useLocation();
   const section = pathname.split('/').slice(0, 3).join('/');
+  const shell = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const previous = useRef(section);
   const {locale, setLocale} = useSettings();
   const otherLocale = locale === 'en' ? 'ar' : 'en';
+
+  // Phones tint the bar above an installed app with this colour.
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(shell.current!).backgroundColor);
+  }, [pathname]);
 
   // Opening a word keeps the list where it is; moving between pages starts at the top.
   useEffect(() => {
@@ -40,11 +48,12 @@ export function AppShell() {
   }, [section]);
 
   return (
-    <div className={`flex min-h-dvh flex-col ${themeFor(pathname)}`}>
+    <div ref={shell} className={`flex min-h-dvh flex-col ${themeFor(pathname)}`}>
       <a href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}
         className="btn btn-ink fixed start-3 top-3 z-50 -translate-y-24 focus:translate-y-0">
         {t('app.skipToContent')}
       </a>
+      <UpdateBar />
       <header className="page flex h-16 shrink-0 items-center justify-between gap-2 lg:h-20">
         <NavLink to="/" className="flex min-h-11 items-center gap-2.5" aria-label={t('app.name')}>
           <span className="flex items-center gap-1" aria-hidden="true">

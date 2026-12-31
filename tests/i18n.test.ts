@@ -33,7 +33,10 @@ describe('translations', () => {
   it('stay in everyday Egyptian Arabic', () => {
     const formal = /(^|[^ء-ي])[وف]?(هذا|هذه|الذي|التي|ليس|ليست|لماذا|ماذا|سوف|لم|لن|الآن|أيضًا|غدًا|أم|جدًا|عندما|لديك|لدينا|نحو|إلى)(?![ء-ي])/;
     const texts = [...arMap, ...WORDS.flatMap(({id, translations: {ar: text}}) => Object.values(text).map((value) => [id, value ?? ''] as const))];
-    for (const [key, text] of texts) expect(text, key).not.toMatch(formal);
+    for (const [key, text] of texts) {
+      // Names of phone and browser menus are quoted as they appear there.
+      expect(text.replace(/«[^»]*»/g, ''), key).not.toMatch(formal);
+    }
   });
 
   it('have all six Arabic plural forms wherever English has a plural', () => {
